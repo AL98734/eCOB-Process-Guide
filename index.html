@@ -946,6 +946,26 @@ summary::-webkit-details-marker{display:none}
 .scen-toggle:hover{box-shadow:var(--shadow-hover);border-color:color-mix(in srgb,var(--brand) 35%,var(--border))}
 details[open] .scen-toggle{background:var(--purple);color:#fff;border-color:var(--purple)}
 @media (max-width:960px){.glossary{grid-template-columns:1fr}.page-title{font-size:19px}}
+.df-tab{position:fixed;right:14px;top:96px;z-index:72;background:var(--purple);color:#fff;padding:11px 26px;border:0;border-radius:10px;font-size:13.5px;font-weight:700;letter-spacing:.5px;cursor:pointer;font-family:inherit;box-shadow:var(--shadow)}
+.df-tab:hover{filter:brightness(1.08)}
+.df-panel{position:fixed;right:14px;top:96px;bottom:100px;width:min(760px,calc(100vw - 80px));z-index:72;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;overflow:hidden}
+.df-head{display:flex;align-items:center;gap:8px;padding:11px 14px;background:var(--surface-2);border-bottom:1px solid var(--border);font-size:13px;font-weight:800}
+.df-hide{margin-left:auto;border:1px solid var(--border);background:var(--surface);color:var(--muted);border-radius:7px;width:22px;height:22px;display:grid;place-items:center;cursor:pointer;font-size:12px;line-height:1;font-family:inherit}
+.df-hide:hover{color:var(--brand);border-color:var(--brand)}
+.df-body{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:8px;align-content:start}
+.df-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.df-col{display:flex;flex-direction:column;gap:8px;min-width:0;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2)}
+.df-footpart{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;padding:10px;border:1px solid var(--purple);border-left:4px solid var(--purple);border-radius:10px;background:color-mix(in srgb,var(--purple) 6%,var(--surface))}
+.df-footpart .df-sec{grid-column:1/-1;color:var(--purple);border-bottom-color:color-mix(in srgb,var(--purple) 30%,var(--border))}
+.df-sec{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--brand);padding-bottom:4px;border-bottom:1px solid var(--border)}
+.df-sep{grid-column:1/-1;text-align:center;color:var(--border);font-size:10px;letter-spacing:4px;margin:2px 0}
+.df-f{display:flex;flex-direction:column;gap:3px;min-width:0}
+.df-f.wide{grid-column:1/-1}
+.df-f label{font-size:9.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
+.df-f input,.df-f select,.df-f textarea{border:1px solid var(--border);border-radius:8px;background:var(--surface-2);color:var(--txt);font-size:12px;padding:6px 8px;font-family:inherit;min-width:0}
+.df-f textarea{resize:vertical;min-height:70px;font-family:Consolas,monospace;font-size:11px}
+.df-f input:focus,.df-f select:focus,.df-f textarea:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 3px color-mix(in srgb,var(--purple) 14%,transparent)}
+.df-foot{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--border);background:var(--surface-2)}
 </style>
 <main>
   <section class="card" style="margin-bottom:22px" aria-label="eCOB tools">
@@ -1742,6 +1762,25 @@ details[open] .scen-toggle{background:var(--purple);color:#fff;border-color:var(
         <p class="card-sub" style="margin:0 0 12px">Type a WGS product code to see whether it’s medical…</p>
         <div class="lu-wrap" style="display:flex;align-items:center;gap:9px;border:1.5px solid var(--purple);border-radius:10px;background:var(--surface-2);padding:8px 14px;box-shadow:0 0 0 3px color-mix(in srgb,var(--purple) 12%,transparent)"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" style="color:var(--purple);flex:none"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3" stroke-linecap="round"/></svg><input id="mpSearch" type="text" placeholder="Search a WGS product code…" autocomplete="off" aria-label="Search WGS product codes" style="flex:1;border:0;background:none;outline:none;font-size:13px;color:var(--text);font-family:inherit;min-width:0"></div>
         <div id="mpRes" style="margin-top:10px;max-height:55vh;overflow-y:auto"></div>
+      </div>
+    </div>
+  </div>
+  <button class="df-tab" id="dfTab" type="button" hidden>Case Draft ›</button>
+  <div class="df-panel" id="dfPanel">
+    <div class="df-head">Case Draft Notes<button class="df-hide" id="dfHide" type="button" aria-label="Collapse draft panel">›</button></div>
+    <div class="df-body" id="dfBody"></div>
+    <div class="df-foot">
+      <button class="wf-tool" id="dfCopy" type="button" style="background:var(--purple);color:#fff;border-color:var(--purple);margin:0">Copy Draft</button>
+      <button class="wf-tool" id="dfHistBtn" type="button" style="color:var(--muted);margin:0">History</button>
+      <button class="wf-tool" id="dfClear" type="button" style="color:var(--muted);margin:0">Clear</button>
+    </div>
+  </div>
+  <div class="mx-ov" id="dfHistMx" hidden>
+    <div class="mx-box" role="dialog" aria-label="Case draft history" style="max-width:620px">
+      <div class="mx-head"><h3>Case Draft History</h3><button class="mx-x" id="dfHistMxX" aria-label="Close">✕</button></div>
+      <div class="mx-body">
+        <p class="card-sub">Most recent draft per FUSE Case ID — auto-saved as you type, auto-deleted after 3 days. Restore reloads all fields.</p>
+        <div id="dfHist"></div>
       </div>
     </div>
   </div>
@@ -3465,6 +3504,159 @@ function renderProcess(){
   q('#ovLookback').addEventListener('change',()=>{if(q('#ovResult').classList.contains('show'))ovCalc()});
   ['#ovAnthemEff','#ovAnthemEnd','#ovOtherEff','#ovOtherEnd','#ovOther2Eff','#ovOther2End','#ovOther3Eff','#ovOther3End','#ovOther4Eff','#ovOther4End','#ovOther1Name','#ovOther2Name','#ovOther3Name','#ovOther4Name'].forEach(sel=>{
     q(sel).addEventListener('change',()=>{if(q('#ovResult').classList.contains('show'))ovCalc()})});
+  /* ---------- case draft side panel (auto-saves to localStorage) ---------- */
+  const dfTab=q('#dfTab'),dfPanel=q('#dfPanel'),dfBody=q('#dfBody'),DFK=KEY+'.draft';
+  if(dfPanel&&dfBody){
+    const DFDEFS=[
+      {h:'FUSE Policy Details',id:'fuse'},
+      ['fuseIns','FUSE Insurance','Anthem BCBS'],['fuseCase','FUSE Case ID','OHI-24281238'],
+      ['fuseMid','Member ID in QQ','CXE410W15358'],['fuseMem','Member in QQ','VINH LE','w'],
+      ['fuseEff','Curr Eff','01/01/2024 - 02/28/2026','w'],['fuseRole','Sub/Dep','sel',['','Subscriber','Dependent']],
+      {sub:'fuseRole',fs:[['fuseSubN','Subscriber Name'],['fuseSubD','Subscriber Date of Birth']]},
+      ['fuseEmp','Employed (Y/N)','yn'],
+      {emp:'fuseEmp',fs:[['fuseCob','COBRA'],['fuseRet','Retired']]},
+      ['fuseAso','ASO (Y/N)','yn'],
+      ['fuseHsa','HSA (Y/N)','yn'],['fuseFund','Funding Type','H-ASC'],
+      ['fuseCase2','Case ID','L03955 (No RxBin Needed)','w'],
+      ['fuseGrp','Group Number','W29723'],['fuseGrpN','Group Name',''],
+      ['fuseState','Policy State','OH'],
+      ['fuseRxv','RxVendor','ESI'],['fuseRx','RxBin','003858'],
+      ['fuseCode','Insurance Code','A62825'],
+      {h:'Anthem 2 Policy Details',id:'a2'},
+      ['a2Ins','FUSE Insurance','Anthem BCBS'],['a2Mid','Member ID in QQ',''],
+      ['a2Mem','Member Name','','w'],['a2Eff','Curr Eff','','w'],
+      ['a2Role','Sub/Dep','sel',['','Subscriber','Dependent']],
+      {sub:'a2Role',fs:[['a2SubN','Subscriber Name'],['a2SubD','Subscriber Date of Birth']]},
+      ['a2Emp','Employed (Y/N)','yn'],
+      {emp:'a2Emp',fs:[['a2Cob','COBRA'],['a2Ret','Retired']]},
+      ['a2Aso','ASO (Y/N)','yn'],['a2Hsa','HSA (Y/N)','yn'],
+      ['a2Fund','Funding Type',''],['a2Case','Case ID','L03955 (No RxBin Needed)'],
+      ['a2Grp','Group Number',''],['a2GrpN','Group Name',''],
+      ['a2State','Policy State',''],['a2Rxv','RxVendor',''],
+      ['a2Rx','RxBin',''],['a2Code','Insurance Code',''],
+      {h:'OI 1 Policy Details',id:'oi1'},
+      ['oiIns','Other Insurance','BCBS NE','w'],['oiMid','Member ID','NBK100635104'],
+      ['oiEff','Curr Eff','01/01/2026 - 05/31/2026','w'],['oiRole','Sub/Dep','sel',['','Subscriber','Dependent']],
+      {sub:'oiRole',fs:[['oiSubN','Subscriber Name'],['oiSubD','Subscriber Date of Birth']]},
+      ['oiEmp','Employed (Y/N)','yn'],
+      {emp:'oiEmp',fs:[['oiCob','COBRA'],['oiRet','Retired']]},
+      ['oiAso','ASO (Y/N)','yn'],
+      ['oiHsa','HSA (Y/N)','yn'],
+      ['oiFund','Funding Type','2 - Fully Insured'],['oiRxv','RxVendor',''],
+      ['oiRx','RxBin',''],['oiCode','Insurance Code',''],
+      {h:'OI 2 Policy Details',id:'oi2'},
+      ['oi2Ins','Other Insurance','BCBS NE','w'],['oi2Mid','Member ID','NBK100635104'],
+      ['oi2Eff','Curr Eff','01/01/2026 - 05/31/2026','w'],['oi2Role','Sub/Dep','sel',['','Subscriber','Dependent']],
+      {sub:'oi2Role',fs:[['oi2SubN','Subscriber Name'],['oi2SubD','Subscriber Date of Birth']]},
+      ['oi2Emp','Employed (Y/N)','yn'],
+      {emp:'oi2Emp',fs:[['oi2Cob','COBRA'],['oi2Ret','Retired']]},
+      ['oi2Aso','ASO (Y/N)','yn'],
+      ['oi2Hsa','HSA (Y/N)','yn'],
+      ['oi2Fund','Funding Type','2 - Fully Insured'],['oi2Rxv','RxVendor',''],
+      ['oi2Rx','RxBin',''],['oi2Code','Insurance Code',''],
+      {h:'OI 3 Policy Details',id:'oi3'},
+      ['oi3Ins','Other Insurance','BCBS NE','w'],['oi3Mid','Member ID','NBK100635104'],
+      ['oi3Eff','Curr Eff','01/01/2026 - 05/31/2026','w'],['oi3Role','Sub/Dep','sel',['','Subscriber','Dependent']],
+      {sub:'oi3Role',fs:[['oi3SubN','Subscriber Name'],['oi3SubD','Subscriber Date of Birth']]},
+      ['oi3Emp','Employed (Y/N)','yn'],
+      {emp:'oi3Emp',fs:[['oi3Cob','COBRA'],['oi3Ret','Retired']]},
+      ['oi3Aso','ASO (Y/N)','yn'],
+      ['oi3Hsa','HSA (Y/N)','yn'],
+      ['oi3Fund','Funding Type','2 - Fully Insured'],['oi3Rxv','RxVendor',''],
+      ['oi3Rx','RxBin',''],['oi3Code','Insurance Code',''],
+      {sep:1},
+      ['ovWin','Overlap','01/01/2026 - 02/28/2026 (Within 24 Months)','w'],['ruling','Ruling','BCBS NE P, Anthem S per DND','w'],
+      ['rc','RC','S'],
+      ['llNote','LL Notes','CAQH | OHI-24281238 | SUB LE, VINH | DOB 02152000 | EFF 01012024 - 02282026 | BCBS NE P, ANTHEM S PER DND | AL98734 | 12172026','ta']
+    ];
+    const DF_DEF={cols:['fuse'],fuseIns:'Anthem',a2Ins:'Anthem',oiIns:'Anthem',oi2Ins:'Anthem',oi3Ins:'Anthem',fuseCode:'A62825',a2Code:'A62825'};
+    const DF_SECS={fuse:'FUSE Policy Details',a2:'Anthem 2 Policy Details',oi1:'OI 1 Policy Details',oi2:'OI 2 Policy Details',oi3:'OI 3 Policy Details'};
+    let dfState={};try{dfState=Object.assign({},DF_DEF,JSON.parse(localStorage.getItem(DFK)||'{}'))}catch(e){dfState=Object.assign({},DF_DEF)}
+    const DFHK=KEY+'.draftHist';
+    const dfHistLoad=()=>{let h=[];try{h=JSON.parse(localStorage.getItem(DFHK)||'[]')}catch(e){h=[]}
+      const now=Date.now(),k=h.filter(x=>now-x.d<3*864e5);
+      if(k.length!==h.length)localStorage.setItem(DFHK,JSON.stringify(k));
+      return k};
+    const dfSubSync=()=>{dfBody.querySelectorAll('[data-subfor]').forEach(sw=>{
+      sw.style.display=(dfState[sw.dataset.subfor]==='Subscriber')?'flex':'none'});
+      dfBody.querySelectorAll('[data-empfor]').forEach(ew=>{
+      ew.style.display=(dfState[ew.dataset.empfor]==='Y')?'flex':'none'})};
+    const dfRefill=()=>{dfBody.querySelectorAll('[data-df]').forEach(el=>{el.value=dfState[el.dataset.df]||''});dfSubSync()};
+    const dfSave=()=>{localStorage.setItem(DFK,JSON.stringify(dfState));
+      /* snapshot history — one entry per FUSE Case ID, most recent wins */
+      const key=(dfState.fuseCase||'').trim().toUpperCase();
+      const h=dfHistLoad().filter(x=>(((x.f&&x.f.fuseCase)||'').trim().toUpperCase())!==key);
+      h.unshift({f:dfState,d:Date.now()});
+      localStorage.setItem(DFHK,JSON.stringify(h.slice(0,30)))};
+    const fld=(k,l,ph,extra)=>'<div class="df-f'+(extra||'')+'"><label>'+l+'</label><input data-df="'+k+'" type="text" placeholder="'+escg(ph||'')+'" value="'+escg(dfState[k]||'')+'"></div>';
+    const renderField=d=>{
+      if(d.sub)return'<div data-subfor="'+d.sub+'" style="display:none;flex-direction:column;gap:8px">'+d.fs.map(f=>fld(f[0],f[1])).join('')+'</div>';
+      if(d.emp)return'<div data-empfor="'+d.emp+'" style="display:none;flex-direction:column;gap:8px">'+d.fs.map(f=>{const v=dfState[f[0]]||'N';
+        return'<div class="df-f"><label>'+f[1]+'</label><select data-df="'+f[0]+'"><option value="N"'+(v==='N'?' selected':'')+'>No</option><option value="Y"'+(v==='Y'?' selected':'')+'>Yes</option></select></div>'}).join('')+'</div>';
+      const k=d[0],lbl=d[1],v=dfState[k]||'';
+      if(d[2]==='yn'||(d[2]==='sel')){const opts=d[2]==='yn'?['','Y','N']:d[3];
+        return'<div class="df-f"><label>'+lbl+'</label><select data-df="'+k+'">'+opts.map(o=>'<option value="'+o+'"'+(o===v?' selected':'')+'>'+(o||'—')+'</option>').join('')+'</select></div>'}
+      if(d[3]==='ta')return'<div class="df-f wide"><label>'+lbl+'</label><textarea data-df="'+k+'" placeholder="'+escg(d[2])+'" spellcheck="false">'+escg(v)+'</textarea></div>';
+      return fld(k,lbl,d[2],d[3]==='w'?' wide':'')};
+    const drawDf=()=>{
+      const vis=new Set(dfState.cols||['fuse']);
+      const cols=[],foot=[];let sec=null,inFoot=false;
+      DFDEFS.forEach(d=>{
+        if(d.h){sec=d;inFoot=false;if(vis.has(d.id))cols.push({h:d.h,id:d.id,it:[],_s:d})}
+        else if(d.sep){inFoot=true;sec=null}
+        else if(inFoot)foot.push(d);
+        else if(sec&&vis.has(sec.id))cols[cols.length-1].it.push(d)});
+      const avail=['a2','oi1','oi2','oi3'].filter(id=>!vis.has(id));
+      dfBody.innerHTML='<div style="display:flex;gap:8px;align-items:center">'+
+        '<select id="dfAddSel" class="idc-in" style="flex:1;min-width:0;padding:6px 8px;font-size:12px"'+(!avail.length?' disabled':'')+'>'+
+          avail.map(id=>'<option value="'+id+'">'+DF_SECS[id]+'</option>').join('')+'</select>'+
+        '<button class="wf-tool" id="dfAdd" type="button" style="margin:0;padding:5px 12px;font-size:11px;flex:none"'+(cols.length>=4||!avail.length?' disabled':'')+'>+ Add Form</button></div>'+
+        '<div class="df-cols" style="grid-template-columns:repeat('+Math.min(4,Math.max(1,cols.length))+',minmax(0,1fr))">'+cols.map(c=>'<div class="df-col"><div class="df-sec">'+(c.id!=='fuse'?'<button data-dfx="'+c.id+'" type="button" aria-label="Remove form" style="float:right;border:0;background:none;color:var(--muted);cursor:pointer;font-size:12px;line-height:1;padding:0">✕</button>':'')+c.h+'</div>'+c.it.map(renderField).join('')+'</div>').join('')+'</div>'+
+        '<div class="df-footpart"><div class="df-sec">Findings</div>'+foot.map(renderField).join('')+'</div>'};
+    const wireDf=()=>{drawDf();dfSubSync();
+      const sel=q('#dfAddSel'),add=q('#dfAdd');
+      if(add)add.addEventListener('click',()=>{if(sel&&sel.value&&dfState.cols.length<4){dfState.cols.push(sel.value);dfSave();wireDf()}});
+      dfBody.querySelectorAll('[data-dfx]').forEach(b=>b.addEventListener('click',()=>{
+        dfState.cols=(dfState.cols||['fuse']).filter(x=>x!==b.dataset.dfx);dfSave();wireDf()}))};
+    wireDf();
+    const dfChanged=e=>{const el=e.target.closest('[data-df]');if(!el)return;dfState[el.dataset.df]=el.value;dfSave();
+      const sw=dfBody.querySelector('[data-subfor="'+el.dataset.df+'"]');
+      if(sw)sw.style.display=el.value==='Subscriber'?'flex':'none';
+      const ew=dfBody.querySelector('[data-empfor="'+el.dataset.df+'"]');
+      if(ew)ew.style.display=el.value==='Y'?'flex':'none'};
+    dfBody.addEventListener('input',dfChanged);
+    dfBody.addEventListener('change',dfChanged);
+    dfSubSync();
+    q('#dfHide').addEventListener('click',()=>{dfPanel.hidden=true;dfTab.hidden=false});
+    if(dfTab)dfTab.addEventListener('click',()=>{dfPanel.hidden=false;dfTab.hidden=true});
+    q('#dfClear').addEventListener('click',()=>{dfState=Object.assign({},DF_DEF);dfSave();wireDf()});
+    const dfHistMx=q('#dfHistMx'),dfHistEl=q('#dfHist');
+    const drawDfHist=()=>{if(!dfHistEl)return;const h=dfHistLoad();
+      dfHistEl.innerHTML=h.length?h.map((x,i)=>{const f=x.f||{};
+        return'<div style="display:flex;align-items:center;gap:8px;margin-top:6px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--surface-2)"><div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:700">'+escg(f.fuseCase||'(no case id)')+'</div><div style="font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+escg([f.fuseIns,f.fuseMem,f.ruling].filter(Boolean).join(' · ')||'—')+'</div></div><span style="font-size:10px;color:var(--muted);flex:none">'+new Date(x.d).toLocaleDateString()+'</span><button class="wf-tool" data-dfhr="'+i+'" style="margin:0;padding:3px 9px;font-size:10px;flex:none">Restore</button><button data-dfhd="'+i+'" aria-label="Delete draft" style="flex:none;border:0;background:none;color:var(--muted);cursor:pointer;font-size:12px;line-height:1">✕</button></div>'}).join('')
+        :'<p class="card-sub" style="margin-top:8px">No saved drafts yet.</p>'};
+    if(dfHistMx){
+      q('#dfHistBtn').addEventListener('click',()=>{drawDfHist();dfHistMx.hidden=false});
+      q('#dfHistMxX').addEventListener('click',()=>{dfHistMx.hidden=true});
+      dfHistMx.addEventListener('click',e=>{if(e.target===dfHistMx)dfHistMx.hidden=true});
+      dfHistEl.addEventListener('click',e=>{
+        const rs=e.target.closest('[data-dfhr]');
+        if(rs){const h=dfHistLoad(),x=h[+rs.dataset.dfhr];
+          if(x){dfState=Object.assign({},DF_DEF,x.f||{});dfSave();wireDf();dfHistMx.hidden=true}
+          return}
+        const dl=e.target.closest('[data-dfhd]');
+        if(dl){const h=dfHistLoad();h.splice(+dl.dataset.dfhd,1);localStorage.setItem(DFHK,JSON.stringify(h));drawDfHist()}})}
+    q('#dfCopy').addEventListener('click',()=>{
+      const vis=new Set(dfState.cols||['fuse']);const out=[];let sec=null;
+      DFDEFS.forEach(d=>{
+        if(d.h){sec=vis.has(d.id);if(sec){if(out.length)out.push('');out.push(d.h)}}
+        else if(d.sep){sec='foot';out.push('');out.push('=========================');out.push('')}
+        else if(d.sub){if(sec&&dfState[d.sub]==='Subscriber')d.fs.forEach(f=>out.push(f[1]+': '+(dfState[f[0]]||'')))}
+        else if(d.emp){if(sec&&dfState[d.emp]==='Y')d.fs.forEach(f=>out.push(f[1]+': '+(dfState[f[0]]||'N')))}
+        else if(sec)out.push(d[1]+': '+(dfState[d[0]]||''))});
+      if(navigator.clipboard)navigator.clipboard.writeText(out.join('\n'));
+      const b=q('#dfCopy');b.textContent='Copied!';setTimeout(()=>{b.textContent='Copy Draft'},1200)});
+  }
   /* ---------- searchable page index for the chat assistant ---------- */
   const wfCardEl=q('#wfWizard')?q('#wfWizard').closest('.card'):null;
   window.PG_DOCS=[];
