@@ -1444,6 +1444,115 @@ details[open] .scen-toggle{background:var(--purple);color:#fff;border-color:var(
     </div>
   </section>
 
+  <section class="card" aria-label="Other Insurance Portals">
+    <h2 class="card-title">Other Insurance Portals</h2>
+    <p class="card-sub" style="margin-top:6px">Portal-specific notes for common Other Insurance carriers.</p>
+    <div style="margin-top:12px;border:1px solid var(--border);border-radius:10px;padding:10px 14px;background:var(--surface-2)">
+      <h3 data-coll="uhcCard" style="cursor:pointer;display:flex;align-items:center;margin:0;font-size:13px;font-weight:700" tabindex="0">UnitedHealthcare<span class="coll-caret" style="margin-left:auto;font-size:12px;color:var(--muted);transition:transform .2s">▸</span></h3>
+      <div id="uhcCard" hidden>
+        <p style="margin:8px 0 10px;font-size:12px;font-weight:600;color:var(--muted)">Common Notes for UnitedHealthcare (UHC) Portal</p>
+        <ul style="margin:0;padding-left:20px;font-size:12.5px;line-height:1.7">
+          <li>Subsidiaries of UHC. No RxBin and PBM on File. You need to call, if Policies are from:
+            <ul style="margin:4px 0;padding-left:18px;list-style:circle">
+              <li>All Savers</li>
+              <li>UMR</li>
+            </ul>
+          </li>
+          <li>Additional Payer accessible under UHC Portal
+            <ul style="margin:4px 0;padding-left:18px;list-style:circle">
+              <li>OxFord</li>
+              <li>Flex Work
+                <ul style="margin:4px 0;padding-left:18px;list-style:circle">
+                  <li>If Flex Work appears under the UHC Policy, use the <span style="color:var(--warn)">"Custom Date Range"</span> option with the eligibility dates from CAQH to access the policy. Do not use the All Past Policies.</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li>Default Provider: <span style="color:var(--warn)">Amerigroup Texas</span></li>
+          <li>On <b>Select Policy Dates</b> field, select the <span style="color:var(--warn)">"All Past Policies"</span> to show all current and past policies.</li>
+          <li>Ways to Find PBM / Pharmacy Vendor
+            <ul style="margin:4px 0;padding-left:18px;list-style:circle">
+              <li>Member ID Card</li>
+              <li>Vendor Coverage</li>
+              <li>Detailed Benefit Section</li>
+            </ul>
+          </li>
+          <li>Payer options on UHC Portal:
+            <ul style="margin:4px 0;padding-left:18px;list-style:circle">
+              <li>UnitedHealthcare</li>
+              <li>All Savers</li>
+              <li>UMR</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin-top:12px;border:1px solid var(--border);border-radius:10px;padding:10px 14px;background:var(--surface-2)">
+      <h3 data-coll="avCard" style="cursor:pointer;display:flex;align-items:center;margin:0;font-size:13px;font-weight:700" tabindex="0">Availity<span class="coll-caret" style="margin-left:auto;font-size:12px;color:var(--muted);transition:transform .2s">▸</span></h3>
+      <div id="avCard" hidden>
+        <p style="margin:8px 0 10px;font-size:12px;font-weight:600;color:var(--muted)">Common Notes for Availity Portal:</p>
+        <ul style="margin:0;padding-left:20px;font-size:12.5px;line-height:1.7">
+          <li>Default State for Availity: <b>Texas</b></li>
+          <li>The <b>Benefit/Service Type</b> field to check on Availity will always be code <span style="color:var(--warn)">88 (Pharmacy)</span> and <span style="color:var(--warn)">30 (Health Benefit Plan Coverage)</span>.</li>
+          <li>On the Availity Service Information – <b>As of Date</b> field, always use the <span style="color:var(--warn)">Termination Date</span> of the Policy.</li>
+          <li>Top Banner Color Coding
+            <ul style="margin:4px 0;padding-left:18px;list-style:circle">
+              <li><b>Red</b> – Inactive</li>
+              <li><b>Green</b> – Active</li>
+              <li><b>Orange</b> – Error or Renter Information</li>
+            </ul>
+          </li>
+          <li>"Better Health" is the clue word for <b>Medicaid</b>.</li>
+          <li>If Member ID <b>ZGP000840947654</b> has three zero/s between the Prefix and the ID, remove the zeros. Having multiple zero/s in between will lead to Inactive Policy.
+            <ul style="margin:4px 0;padding-left:18px;list-style:circle">
+              <li>Example: <b>ZGP000840947654</b> into <b>ZGP840947654</b></li>
+            </ul>
+          </li>
+          <li>Two Areas in Availity to check PBM/RxBin:
+            <ul style="margin:4px 0;padding-left:18px;list-style:circle">
+              <li>Member ID Card (Virtual/Digital ID)</li>
+              <li>Benefit Details</li>
+            </ul>
+          </li>
+        </ul>
+        <p style="margin:14px 0 6px;font-size:12px;font-weight:700">Availity – Other Insurance to Verify</p>
+        <p style="margin:0 0 8px;font-size:11.5px;color:var(--muted)">Tool: Availity / Organization: <b>Amerigroup Community Care Inc</b></p>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Insurance to Coordinate</th><th>Availity - Payer</th><th>Provider Field</th></tr></thead>
+            <tbody>
+              <tr><td>Aetna</td><td>AETNA (COMMERCIAL &amp; MEDICARE)</td><td>Amerigroup Community Care</td></tr>
+              <tr><td>All Blue Plans</td><td>OTHER BLUE PLANS-BCBSTX</td><td>AGP, Amerigroup</td></tr>
+              <tr><td>Ambetter / Centene</td><td>AMBETTER HEALTH</td><td>Amerigroup Community Care</td></tr>
+              <tr><td>Health Net</td><td></td><td>Amerigroup Community Care</td></tr>
+              <tr><td>Humana</td><td>HUMANA</td><td>AMERIGROUP COMMUNITY CARE + Tax ID</td></tr>
+              <tr><td>WellCare</td><td>WELLCARE</td><td>Amerigroup Community Care</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin:14px 0 6px;font-size:12px;font-weight:700">Prefixes for Availity Usage</p>
+        <p style="margin:0 0 8px;font-size:11.5px;color:var(--muted)">This is necessary if there is no Prefix on CAQH Portal</p>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Insurance Name</th><th>Prefixes</th></tr></thead>
+            <tbody>
+              <tr><td>CareFirst</td><td>JHB &amp; XIB</td></tr>
+              <tr><td>Highmark</td><td>H3B, EGB, LGL, QDP, JSL, YMD, J9P, D8A, P5X, SZJ, SNL, LBP, CMP, JZD, AQT, SPT, VBY, &amp; FQF</td></tr>
+              <tr><td>BCBS MN</td><td>MTN, GLR, MNA, MNMF, QF, MDC, SNL, LBP, CMP, &amp; JZD</td></tr>
+              <tr><td>Horizon</td><td>YKJ, NAD, &amp; NJX</td></tr>
+              <tr><td>Blue Shield of CA</td><td>TGX &amp; VXX</td></tr>
+              <tr><td>BCBS IL</td><td>XOF</td></tr>
+              <tr><td>Florida Blue</td><td>XJW</td></tr>
+              <tr><td>Other Blue Plans</td><td>TGX, VBY, JEA, XEA, MDC, &amp; NJX</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div style="height:32px" aria-hidden="true"></div>
+
   <section class="card" aria-label="Glossary">
     <h2 class="card-title" data-coll="glossList" style="cursor:pointer;display:flex;align-items:center" tabindex="0">Quick Glossary<span class="coll-caret" style="margin-left:auto;font-size:12px;color:var(--muted);transition:transform .2s">▸</span></h2>
     <div id="glossList" hidden><p class="card-sub" style="margin-top:8px">Terms you’ll see in the queue every day.</p>
@@ -1492,6 +1601,7 @@ details[open] .scen-toggle{background:var(--purple);color:#fff;border-color:var(
       <li><span class="g-term">Non-COB policies</span><span class="g-def">Policy types we do not coordinate with: Vision Only, Dental Only, Pharmacy Only, Auto Insurance, Life Insurance, Accident Only (VAD&amp;D), Student/School Accident Only, MediShare/Cost Share, Ministries Programs, Correctional Health, Hospice Plans, CCS, Capitated Medical Groups, FQHC, Limited Benefit Indemnity, Workers Compensation, Guest Membership — see the “Policies We Do Not Coordinate With” card.</span></li>
     </ul></div>
   </section>
+
   <div class="mx-ov" id="naicMx" hidden>
     <div class="mx-box" role="dialog" aria-label="NAIC Scenario Based Determination">
       <div class="mx-head"><h3>NAIC Scenario Based Determination</h3><button class="mx-x" id="naicMxX" aria-label="Close">✕</button></div>
@@ -1765,8 +1875,8 @@ details[open] .scen-toggle{background:var(--purple);color:#fff;border-color:var(
       </div>
     </div>
   </div>
-  <button class="df-tab" id="dfTab" type="button" hidden>Case Draft ›</button>
-  <div class="df-panel" id="dfPanel">
+  <button class="df-tab" id="dfTab" type="button">Case Draft ›</button>
+  <div class="df-panel" id="dfPanel" hidden>
     <div class="df-head">Case Draft Notes<button class="df-hide" id="dfHide" type="button" aria-label="Collapse draft panel">›</button></div>
     <div class="df-body" id="dfBody"></div>
     <div class="df-foot">
@@ -3274,18 +3384,18 @@ function renderProcess(){
     start:{t:'START',d:'Begin here — the eCOB case workflow, from case assignment through closure.'},
     fuse:{t:'Open Case Assigned in Fuse',d:'Open the case assigned to your work queue in FUSE.',sys:'FUSE',tool:'t-fuse'},
     caqh:{t:'Fuse Case Validation in CAQH',d:'Validate the FUSE case details against CAQH records before working it.'},
-    subs:{t:'Subs/Dependent Inquiry',d:'Run the subscriber/dependent inquiry. The investigation splits here into the Member/Contract and Group Contract branches.',sys:'WGS',tool:'t-im',nav:'Examadj Profile >> CC >> KK >> ID >> Put Member ID >> M2 >> IN >> Enter (Sub/Dependent Inquiry)'},
-    mprof:{t:'Member Profile',d:'Review the member profile for demographics and coverage details.',sys:'WGS',tool:'t-im',nav:'From Sub/Dependent Inquiry >> Selection Code: >> Enter'},
+    subs:{t:'Subs/Dependent Inquiry',d:'Run the subscriber/dependent inquiry. The investigation splits here into the Member/Contract and Group Contract branches.',sys:'WGS',tool:'t-im',nav:'Examadj Profile >> CC >> KK >> ID >> Put Member ID >> M2 >> IN >> Enter (Sub/Dependent Inquiry)',nav2:'Starcl02 Profile >> CC >> CC >> Put Member ID >> Enter (Contract/Member History List).'},
+    mprof:{t:'Member Profile',d:'Review the member profile for demographics and coverage details.',sys:'WGS',tool:'t-im',nav:'From Sub/Dependent Inquiry >> Selection Code: >> Enter',nav2:'Contract/Member History List >> Selection Code: >> Enter'},
     mbrnet:{t:'MBR Network/Provider Inquiry',d:'Check the member’s network and provider assignment.',sys:'WGS',tool:'t-im',nav:'From Member Profile >> F9 >> F11'},
-    grpnet:{t:'Group Network - Inquiry',d:'Check the group network tied to the member’s group — end of this branch.',sys:'WGS',tool:'t-im',nav:'From Member Network >> F4'},
-    mcinq:{t:'Member/Contract Inquiry',d:'Review member contract details and coverage spans.',sys:'WGS',tool:'t-im',nav:'From Subs/Dependent Inquiry >> Selection Code: >> F9'},
-    bensum:{t:'Benefit Summary',d:'Review the member’s benefit summary.',sys:'WGS',tool:'t-im',nav:'From Member / Contract Inquiry >> Click the Contract Code >> F2 >> F3 >> F3 >> FF >> BA'},
-    benadm:{t:'Benefit Administration',d:'Check benefit administration details.',sys:'WGS',tool:'t-im',nav:'From Benefit Summary >> If HIX or Spider Policy >> Put "S" on the Plan Level Administration.\nFrom Benefit Summary >> If Legacy Policy >> F3 >> BC'},
+    grpnet:{t:'Group Network - Inquiry',d:'Check the group network tied to the member’s group — end of this branch.',sys:'WGS',tool:'t-im',nav:'From Member Network >> F4',nav2:'Contract/Member History List >> Selection Code: >> F9 >> F2 >> BA >> AA >> Enter Entity ID (from Contract/Member Screen) >> BD'},
+    mcinq:{t:'Member/Contract Inquiry',d:'Review member contract details and coverage spans.',sys:'WGS',tool:'t-im',nav:'From Subs/Dependent Inquiry >> Selection Code: >> F9',nav2:'Contract/Member History List >> Selection Code: >> F9'},
+    bensum:{t:'Benefit Summary',d:'Review the member’s benefit summary.',sys:'WGS',tool:'t-im',nav:'From Member / Contract Inquiry >> Click the Contract Code >> F2 >> F3 >> F3 >> FF >> BA',nav2:'Member Contract Inquiry >> F2 >> CC >> HH >> BA'},
+    benadm:{t:'Benefit Administration',d:'Check benefit administration details.',sys:'WGS',tool:'t-im',nav:'From Benefit Summary >> If HIX or Spider Policy >> Put "S" on the Plan Level Administration.\nFrom Benefit Summary >> If Legacy Policy >> F3 >> BC',nav2:'From Benefit Summary >> If HIX or Spider Policy >> Put "S" on the Plan Level Administration.\nFrom Benefit Summary >> If Legacy Policy >> F3 >> BC'},
     gcinq:{t:'Group Contract / Billing INQ',d:'Review group contract and billing information.',sys:'WGS',tool:'t-im',nav:'From Member/Contract Inquiry >> Click the Contract Code >> F2 >> F3 >> CA'},
     gelig:{t:'Group Eligibility INQ',d:'Verify group eligibility records.',sys:'WGS',tool:'t-im',nav:'From Group Contract/Billing Inquiry >> F11'},
-    custacc:{t:'Customer Access Inquiry',d:'Review customer access records — feeds into the Group Vendor Detail Listing.',sys:'WGS',tool:'t-im',nav:'From Group Eligibility Inquiry >> F3 >> F3 >> DD'},
-    gvdl:{t:'Group Vendor Detail Listing',d:'Consolidated vendor details — gathers inputs from both inquiry branches.',sys:'WGS',tool:'t-im',nav:'From Customer Access Inquiry >> F2 >> KK >> VV\nFrom Benefit Administration >> F3 >> F3 >> KK >> VV'},
-    ll:{t:'Limited Liability Selection',d:'Select or create the COB Limited Liability record — see the INS CD section below for the insurance code.',sys:'WGS',tool:'t-im',nav:'From Group Vendor Detail Listing >> F2 >> M2 >> IN >> Selection Code: >> F9 >> Click the Contract Code >> F2 >> LL'},
+    custacc:{t:'Customer Access Inquiry',d:'Review customer access records — feeds into the Group Vendor Detail Listing.',sys:'WGS',tool:'t-im',nav:'From Group Eligibility Inquiry >> F3 >> F3 >> DD',nav2:'Member Contract Inquiry >> F2 >> CC >> GG'},
+    gvdl:{t:'Group Vendor Detail Listing',d:'Consolidated vendor details — gathers inputs from both inquiry branches.',sys:'WGS',tool:'t-im',nav:'From Customer Access Inquiry >> F2 >> KK >> VV\nFrom Benefit Administration >> F3 >> F3 >> KK >> VV',nav2:'Member Contract Inquiry >> F2 >> CC >> LL\n\nTo Confirm if IngenioRx or CarelonRx in STAR:\n• The RX IND is "A".\n• The PROD IND always starts with "2".'},
+    ll:{t:'Limited Liability Selection',d:'Select or create the COB Limited Liability record — see the INS CD section below for the insurance code.',sys:'WGS',tool:'t-im',nav:'From Group Vendor Detail Listing >> F2 >> M2 >> IN >> Selection Code: >> F9 >> Click the Contract Code >> F2 >> LL',nav2:'Contract/Member History List >> Selection Code: >> F3 >> F3 >> BB'},
     dOverlap:{t:'Is Anthem Plan Overlap w/ OI?',d:'The live workflow begins here — answer YES/NO in the panel below.',yn:['Walk the decision tree','Close the case as no COB']},
     comm:{t:'Commercial OI',d:'Commercial other-insurance route — reached via “What is the case process?” → Commercial OI.'},
     dis:{t:'DIS |BOB|DMM',d:'DIS / Blue-on-Blue / DMM route — reached via “What is the case process?” → DIS |BOB|DMM.'}
@@ -3350,6 +3460,7 @@ function renderProcess(){
     wfDet.innerHTML='<h4>'+escg(s.t)+(s.sys?' <span class="wf-badge">'+escg(s.sys)+'</span>':'')+'</h4>'
       +'<div class="wd-desc">'+escg(s.d)+'</div>'
       +(s.nav?'<div style="margin-top:10px;padding:12px 14px;border:1px solid var(--border);border-left:4px solid var(--brand);border-radius:10px;background:var(--surface-2);font-size:12.5px;line-height:1.6"><b>How to Navigate in WGS using EXAMADJ Profile?</b><div style="margin-top:6px">'+escg(s.nav).replace(/\n/g,'<br>')+'</div></div>':'')
+      +(s.nav2?'<div style="margin-top:10px;padding:12px 14px;border:1px solid var(--border);border-left:4px solid var(--purple);border-radius:10px;background:var(--surface-2);font-size:12.5px;line-height:1.6"><b>How to Navigate in WGS using STARCL02 Profile?</b><div style="margin-top:6px">'+escg(s.nav2).replace(/\n/g,'<br>')+'</div></div>':'')
       +(yn?'<div class="wf-yesno">'+yn+'</div>':'')
       +(tl?'<button class="wf-tool" data-pgtool="'+tl.id+'">'+escg(s.toolNote||('Open '+tl.name))+' ↗</button>':'')
       +(s.mx==='ov'?'<button class="wf-tool" data-mxbtn="ovMx" style="margin-left:6px"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> OI Overlap Calculator</button>':'')};
@@ -3577,10 +3688,18 @@ function renderProcess(){
       const now=Date.now(),k=h.filter(x=>now-x.d<3*864e5);
       if(k.length!==h.length)localStorage.setItem(DFHK,JSON.stringify(k));
       return k};
+    /* determinator rules: fuse ASO=Y hides fuse Funding + OI ASO/Funding; fuse HSA=N hides other HSA */
+    const dfHidden=k=>{
+      if(dfState.fuseAso==='Y'&&(k==='fuseFund'||/^(oi|oi2|oi3)(Aso|Fund)$/.test(k)))return true;
+      if(dfState.fuseHsa==='N'&&/^(a2|oi|oi2|oi3)Hsa$/.test(k))return true;
+      return false};
+    const dfRuleSync=()=>dfBody.querySelectorAll('[data-rh]').forEach(el=>{
+      el.style.display=dfHidden(el.dataset.rh)?'none':''});
     const dfSubSync=()=>{dfBody.querySelectorAll('[data-subfor]').forEach(sw=>{
       sw.style.display=(dfState[sw.dataset.subfor]==='Subscriber')?'flex':'none'});
       dfBody.querySelectorAll('[data-empfor]').forEach(ew=>{
-      ew.style.display=(dfState[ew.dataset.empfor]==='Y')?'flex':'none'})};
+      ew.style.display=(dfState[ew.dataset.empfor]==='Y')?'flex':'none'});
+      dfRuleSync()};
     const dfRefill=()=>{dfBody.querySelectorAll('[data-df]').forEach(el=>{el.value=dfState[el.dataset.df]||''});dfSubSync()};
     const dfSave=()=>{localStorage.setItem(DFK,JSON.stringify(dfState));
       /* snapshot history — one entry per FUSE Case ID, most recent wins */
@@ -3588,14 +3707,14 @@ function renderProcess(){
       const h=dfHistLoad().filter(x=>(((x.f&&x.f.fuseCase)||'').trim().toUpperCase())!==key);
       h.unshift({f:dfState,d:Date.now()});
       localStorage.setItem(DFHK,JSON.stringify(h.slice(0,30)))};
-    const fld=(k,l,ph,extra)=>'<div class="df-f'+(extra||'')+'"><label>'+l+'</label><input data-df="'+k+'" type="text" placeholder="'+escg(ph||'')+'" value="'+escg(dfState[k]||'')+'"></div>';
+    const fld=(k,l,ph,extra)=>'<div class="df-f'+(extra||'')+'" data-rh="'+k+'"><label>'+l+'</label><input data-df="'+k+'" type="text" placeholder="'+escg(ph||'')+'" value="'+escg(dfState[k]||'')+'"></div>';
     const renderField=d=>{
       if(d.sub)return'<div data-subfor="'+d.sub+'" style="display:none;flex-direction:column;gap:8px">'+d.fs.map(f=>fld(f[0],f[1])).join('')+'</div>';
       if(d.emp)return'<div data-empfor="'+d.emp+'" style="display:none;flex-direction:column;gap:8px">'+d.fs.map(f=>{const v=dfState[f[0]]||'N';
-        return'<div class="df-f"><label>'+f[1]+'</label><select data-df="'+f[0]+'"><option value="N"'+(v==='N'?' selected':'')+'>No</option><option value="Y"'+(v==='Y'?' selected':'')+'>Yes</option></select></div>'}).join('')+'</div>';
+        return'<div class="df-f" data-rh="'+f[0]+'"><label>'+f[1]+'</label><select data-df="'+f[0]+'"><option value="N"'+(v==='N'?' selected':'')+'>No</option><option value="Y"'+(v==='Y'?' selected':'')+'>Yes</option></select></div>'}).join('')+'</div>';
       const k=d[0],lbl=d[1],v=dfState[k]||'';
       if(d[2]==='yn'||(d[2]==='sel')){const opts=d[2]==='yn'?['','Y','N']:d[3];
-        return'<div class="df-f"><label>'+lbl+'</label><select data-df="'+k+'">'+opts.map(o=>'<option value="'+o+'"'+(o===v?' selected':'')+'>'+(o||'—')+'</option>').join('')+'</select></div>'}
+        return'<div class="df-f" data-rh="'+k+'"><label>'+lbl+'</label><select data-df="'+k+'">'+opts.map(o=>'<option value="'+o+'"'+(o===v?' selected':'')+'>'+(o||'—')+'</option>').join('')+'</select></div>'}
       if(d[3]==='ta')return'<div class="df-f wide"><label>'+lbl+'</label><textarea data-df="'+k+'" placeholder="'+escg(d[2])+'" spellcheck="false">'+escg(v)+'</textarea></div>';
       return fld(k,lbl,d[2],d[3]==='w'?' wide':'')};
     const drawDf=()=>{
@@ -3611,19 +3730,33 @@ function renderProcess(){
         '<select id="dfAddSel" class="idc-in" style="flex:1;min-width:0;padding:6px 8px;font-size:12px"'+(!avail.length?' disabled':'')+'>'+
           avail.map(id=>'<option value="'+id+'">'+DF_SECS[id]+'</option>').join('')+'</select>'+
         '<button class="wf-tool" id="dfAdd" type="button" style="margin:0;padding:5px 12px;font-size:11px;flex:none"'+(cols.length>=4||!avail.length?' disabled':'')+'>+ Add Form</button></div>'+
-        '<div class="df-cols" style="grid-template-columns:repeat('+Math.min(4,Math.max(1,cols.length))+',minmax(0,1fr))">'+cols.map(c=>'<div class="df-col"><div class="df-sec">'+(c.id!=='fuse'?'<button data-dfx="'+c.id+'" type="button" aria-label="Remove form" style="float:right;border:0;background:none;color:var(--muted);cursor:pointer;font-size:12px;line-height:1;padding:0">✕</button>':'')+c.h+'</div>'+c.it.map(renderField).join('')+'</div>').join('')+'</div>'+
+        '<div class="df-cols" style="grid-template-columns:repeat('+Math.min(4,Math.max(1,cols.length))+',minmax(0,1fr))">'+cols.map(c=>'<div class="df-col"><div class="df-sec">'+(c.id!=='fuse'?'<button data-dfx="'+c.id+'" type="button" aria-label="Remove form" style="float:right;border:0;background:none;color:var(--muted);cursor:pointer;font-size:12px;line-height:1;padding:0">✕</button><span data-ren="'+c.id+'" title="Click to rename" style="cursor:text">'+escg((dfState.secNames&&dfState.secNames[c.id])||c.h)+'</span>':c.h)+'</div>'+c.it.map(renderField).join('')+'</div>').join('')+'</div>'+
         '<div class="df-footpart"><div class="df-sec">Findings</div>'+foot.map(renderField).join('')+'</div>'};
     const wireDf=()=>{drawDf();dfSubSync();
       const sel=q('#dfAddSel'),add=q('#dfAdd');
       if(add)add.addEventListener('click',()=>{if(sel&&sel.value&&dfState.cols.length<4){dfState.cols.push(sel.value);dfSave();wireDf()}});
       dfBody.querySelectorAll('[data-dfx]').forEach(b=>b.addEventListener('click',()=>{
-        dfState.cols=(dfState.cols||['fuse']).filter(x=>x!==b.dataset.dfx);dfSave();wireDf()}))};
+        dfState.cols=(dfState.cols||['fuse']).filter(x=>x!==b.dataset.dfx);dfSave();wireDf()}));
+      dfBody.querySelectorAll('[data-ren]').forEach(sp=>sp.addEventListener('click',()=>{
+        const id=sp.dataset.ren,cur=(dfState.secNames&&dfState.secNames[id])||DF_SECS[id];
+        const inp=document.createElement('input');
+        inp.value=cur;inp.className='idc-in';inp.style.cssText='font-size:12px;padding:3px 7px;width:calc(100% - 16px)';
+        sp.replaceWith(inp);inp.focus();inp.select();
+        const save=()=>{dfState.secNames=dfState.secNames||{};const v=inp.value.trim();
+          if(v&&v!==DF_SECS[id])dfState.secNames[id]=v;else delete dfState.secNames[id];
+          dfSave();wireDf()};
+        inp.addEventListener('blur',save);
+        inp.addEventListener('keydown',e=>{
+          if(e.key==='Enter'){e.preventDefault();inp.blur()}
+          if(e.key==='Escape'){inp.value=DF_SECS[id];inp.blur()}});
+      }))};
     wireDf();
     const dfChanged=e=>{const el=e.target.closest('[data-df]');if(!el)return;dfState[el.dataset.df]=el.value;dfSave();
       const sw=dfBody.querySelector('[data-subfor="'+el.dataset.df+'"]');
       if(sw)sw.style.display=el.value==='Subscriber'?'flex':'none';
       const ew=dfBody.querySelector('[data-empfor="'+el.dataset.df+'"]');
-      if(ew)ew.style.display=el.value==='Y'?'flex':'none'};
+      if(ew)ew.style.display=el.value==='Y'?'flex':'none';
+      dfRuleSync()};
     dfBody.addEventListener('input',dfChanged);
     dfBody.addEventListener('change',dfChanged);
     dfSubSync();
@@ -3647,13 +3780,17 @@ function renderProcess(){
         const dl=e.target.closest('[data-dfhd]');
         if(dl){const h=dfHistLoad();h.splice(+dl.dataset.dfhd,1);localStorage.setItem(DFHK,JSON.stringify(h));drawDfHist()}})}
     q('#dfCopy').addEventListener('click',()=>{
-      const vis=new Set(dfState.cols||['fuse']);const out=[];let sec=null;
+      const vis=new Set(dfState.cols||['fuse']);const out=[];const sl=[];let secTitle=null,tgt=out;
+      const emit=d=>{if(d.sub){if(dfState[d.sub]==='Subscriber')d.fs.forEach(f=>{const v=dfState[f[0]];if(v)tgt.push(f[1]+': '+v)});return}
+        if(d.emp){if(dfState[d.emp]==='Y')d.fs.forEach(f=>{const v=dfState[f[0]]||'N';if(v&&!dfHidden(f[0]))tgt.push(f[1]+': '+v)});return}
+        if(dfHidden(d[0]))return;
+        const v=dfState[d[0]];if(v)tgt.push(d[1]+': '+v)};
+      const flush=()=>{if(secTitle&&sl.length){if(out.length)out.push('');out.push(secTitle,...sl)}sl.length=0;secTitle=null};
       DFDEFS.forEach(d=>{
-        if(d.h){sec=vis.has(d.id);if(sec){if(out.length)out.push('');out.push(d.h)}}
-        else if(d.sep){sec='foot';out.push('');out.push('=========================');out.push('')}
-        else if(d.sub){if(sec&&dfState[d.sub]==='Subscriber')d.fs.forEach(f=>out.push(f[1]+': '+(dfState[f[0]]||'')))}
-        else if(d.emp){if(sec&&dfState[d.emp]==='Y')d.fs.forEach(f=>out.push(f[1]+': '+(dfState[f[0]]||'N')))}
-        else if(sec)out.push(d[1]+': '+(dfState[d[0]]||''))});
+        if(d.h){flush();tgt=sl;if(vis.has(d.id))secTitle=(dfState.secNames&&dfState.secNames[d.id])||d.h}
+        else if(d.sep){flush();tgt=out;if(out.length)out.push('');out.push('=========================');out.push('')}
+        else emit(d)});
+      flush();
       if(navigator.clipboard)navigator.clipboard.writeText(out.join('\n'));
       const b=q('#dfCopy');b.textContent='Copied!';setTimeout(()=>{b.textContent='Copy Draft'},1200)});
   }
@@ -3672,7 +3809,7 @@ function renderProcess(){
     const t=c.querySelector('.mx-head h3');
     window.PG_DOCS.push({t:t?t.textContent.trim():'Pop-up',b:c.textContent.replace(/\s+/g,' ').trim().slice(0,2600),src:'popup',el:c.closest('.mx-ov')||c})});
   FT_ASO.forEach(r=>window.PG_DOCS.push({t:'ASO '+r[0]+' '+r[1],b:'ASO group '+r[1]+' case number '+r[0]+' COB Rx program participating effective '+r[2]+' termination '+r[3],src:'table',el:q('#ftMx')}));
-  Object.keys(WF_STEPS).forEach(k=>window.PG_DOCS.push({t:WF_STEPS[k].t,b:(WF_STEPS[k].d+(WF_STEPS[k].nav?' How to navigate in WGS: '+WF_STEPS[k].nav:'')).trim(),src:'workflow',el:wfCardEl}));
+  Object.keys(WF_STEPS).forEach(k=>window.PG_DOCS.push({t:WF_STEPS[k].t,b:(WF_STEPS[k].d+(WF_STEPS[k].nav?' How to navigate in WGS: '+WF_STEPS[k].nav:'')+(WF_STEPS[k].nav2?' How to navigate in WGS using STARCL02 Profile: '+WF_STEPS[k].nav2:'')).trim(),src:'workflow',el:wfCardEl}));
   Object.keys(WF_FLOW).forEach(k=>{if(!WF_STEPS[k])window.PG_DOCS.push({t:WF_FLOW[k].t,b:WF_FLOW[k].d,src:'workflow',el:wfCardEl})});
   window.PG_DOCS.forEach(d=>{d.tl=d.t.toLowerCase();d.lt=(d.t+' '+d.b).toLowerCase()});
 }
