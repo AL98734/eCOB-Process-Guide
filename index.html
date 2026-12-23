@@ -770,6 +770,9 @@ main{max-width:none;padding:0 0 26px}
 .ov-badge{font-size:10px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:3px 9px;border-radius:999px;white-space:nowrap}
 .ov-badge.within{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
 .ov-badge.beyond{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.ov-badge.ov1d{background:color-mix(in srgb,var(--amber) 22%,transparent);color:var(--amber);text-transform:none}
+.ov-1d{display:inline-block;font-size:8.5px;font-weight:800;letter-spacing:.4px;background:var(--amber);color:#fff;border-radius:4px;padding:1px 5px;margin-left:5px;vertical-align:middle}
+.ov-seg.ov-1dseg{border-style:dashed;border-color:color-mix(in srgb,var(--amber) 50%,var(--border));background:color-mix(in srgb,var(--amber) 7%,var(--surface))}
 .ov-note{margin-top:8px;font-size:11.5px;color:var(--muted);font-weight:500}
 .ov-btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
 .ov-btn.ghost:hover{border-color:var(--purple);color:var(--purple);box-shadow:none}
@@ -3795,9 +3798,17 @@ function renderProcess(){
     }
     return segs;
   };
-  const ovRender=(segs,cutoff)=>segs.map((g,i)=>{
+  const ovRender=(segs,cutoff,spans)=>segs.map((g,i)=>{
     const within=g.e>=cutoff;
-    return'<div class="ov-seg"><span class="ov-ord">'+(OV_ORD[i]||(i+1)+'th')+'</span><span class="ov-who">'+g.who.join(' vs ')+'</span><span class="ov-range">'+ovFmt(g.s)+' – '+ovD(g.e)+'</span><span class="ov-dur">'+(g.e>=OV_OPEN?'ongoing':ovDur(g.s,g.e))+'</span><span class="ov-badge '+(within?'within':'beyond')+'">'+(within?'Within Lookback':'Beyond Lookback Period')+'</span></div>'}).join('');
+    /* one-day overlap: Anthem eff == OI end, or Anthem end == OI eff — flag the plan whose end date lands on the overlap day */
+    const is1d=+g.s===+g.e,ended=is1d?spans.filter(r=>r[2]&&+r[2]===+g.e&&g.who.indexOf(r[0])>-1).map(r=>r[0]):[];
+    let adj='';
+    if(is1d&&ended.length){
+      /* Anthem terminated + OI current → shift +1 day (Anthem ended). OI terminated + Anthem current → shift -1 day */
+      const aEnd=ended.some(n=>/anthem/i.test(n));
+      const a1=aEnd?g.s:new Date(+g.s-864e5),a2=aEnd?new Date(+g.e+864e5):g.e;
+      adj='<div class="ov-seg ov-1dseg"><span class="ov-ord">1D</span><span class="ov-who">1D OVL — '+escg(ended.join(' & '))+' Ended</span><span class="ov-range">'+ovFmt(a1)+' – '+ovD(a2)+'</span><span class="ov-dur"></span><span class="ov-badge ov1d">Adjusted</span></div>';}
+    return'<div class="ov-seg"><span class="ov-ord">'+(OV_ORD[i]||(i+1)+'th')+'</span><span class="ov-who">'+g.who.map(w=>escg(w)+(ended.indexOf(w)>-1?'<span class="ov-1d">ENDED</span>':'')).join(' vs ')+'</span><span class="ov-range">'+ovFmt(g.s)+' – '+ovD(g.e)+'</span><span class="ov-dur">'+(g.e>=OV_OPEN?'ongoing':ovDur(g.s,g.e))+'</span>'+(is1d?'<span class="ov-badge ov1d">1D OVL</span>':'')+'<span class="ov-badge '+(within?'within':'beyond')+'">'+(within?'Within Lookback':'Beyond Lookback Period')+'</span></div>'+adj}).join('');
   const ovCalc=()=>{
     const res=q('#ovResult'),res2=q('#ovResult2'),lb=+(q('#ovLookback').value||24);
     const nm=(id,def)=>{const v=q(id).value.trim();return v||def};
@@ -3815,7 +3826,7 @@ function renderProcess(){
     const viz=q('#ovViz');
     if(!segs.length){res.innerHTML='<b>No overlap with Anthem.</b> No window has Anthem plus another coverage active at the same time.';res.classList.add('no');viz.hidden=true;return}
     const ll=segs.filter(g=>g.e>=cutoff).length;
-    res.innerHTML=ovRender(segs,cutoff)
+    res.innerHTML=ovRender(segs,cutoff,spans)
       +'<div class="ov-note" style="font-weight:650;color:var(--text)">Limited Liability Records to add: <b>'+ll+'</b> — overlap windows inside the '+lb+'-month lookback period.</div>'
       +(spans.some(r=>!r[2])?'<div class="ov-note">Open end dates treated as still active.</div>':'');
     /* ---------- coverage timeline visualization ---------- */
@@ -3827,8 +3838,8 @@ function renderProcess(){
           const cov=r[1]<=new Date(p)&&(r[2]||OV_OPEN)>=new Date(pts[i+1]);
           return'<td'+(cov?' class="ov-bar-'+['a','b','c','d','e'][ri]+'"':'')+'></td>'}).join('')+'<td></td></tr>').join('')+
       '</tbody></table><table class="ov-viz-tbl ov-ovl-tbl"><thead><tr><th style="width:80px">Overlaps</th><th>Dates of Overlap</th><th>Insurances Involved</th></tr></thead><tbody>'+
-      segs.map((g,i)=>{const isLL=g.e>=cutoff;
-        return'<tr'+(isLL?' class="ov-ll"':'')+'><td class="ov-ord-cell">'+(OV_ORD[i]||(i+1)+'th')+(isLL?'<span class="ov-ll-tag">LL</span>':'')+'</td><td style="font-family:Consolas,monospace">'+ovFmt(g.s)+' - '+ovD(g.e)+'</td><td>'+escg(g.who.join(' vs '))+'</td></tr>'}).join('')+
+      segs.map((g,i)=>{const isLL=g.e>=cutoff,is1d=+g.s===+g.e,ended=is1d?spans.filter(r=>r[2]&&+r[2]===+g.e&&g.who.indexOf(r[0])>-1).map(r=>r[0]):[];
+        return'<tr'+(isLL?' class="ov-ll"':'')+'><td class="ov-ord-cell">'+(OV_ORD[i]||(i+1)+'th')+(isLL?'<span class="ov-ll-tag">LL</span>':'')+(is1d?'<span class="ov-1d">1D OVL</span>':'')+'</td><td style="font-family:Consolas,monospace">'+ovFmt(g.s)+' - '+ovD(g.e)+'</td><td>'+g.who.map(w=>escg(w)+(ended.indexOf(w)>-1?'<span class="ov-1d">ENDED</span>':'')).join(' vs ')+'</td></tr>'}).join('')+
       '</tbody></table>';
     viz.hidden=false;
   };
