@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Badar, Brix — Personal Dashboard</title>
+<title>eCOB Dashboard by Brix Badar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=swap">
 <style>
 :root{
   --bg:#f5f4fb; --surface:#ffffff; --surface-2:#f8f7fd; --surface-3:#eeebfa;
@@ -80,6 +83,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .brand:hover{background:rgba(255,255,255,.06)}
 .logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#a78bfa,#4f46e5);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:.5px;flex:none;box-shadow:0 4px 14px rgba(139,92,246,.45)}
 .brand-name{font-weight:650;font-size:12.5px;color:#fff;white-space:nowrap}
+.brand-word{font-family:'Montserrat','Gotham','Arial Black','Segoe UI Black',sans-serif;font-weight:900;font-size:32px;line-height:1;letter-spacing:-.5px;color:#fff;margin-bottom:6px}
+.brand-word .e{color:#a78bfa}
 .brand-tag{font-size:11px;color:#9aaeff}
 .nav{padding:10px;flex:1;overflow-y:auto}
 .side-foot{padding:12px 16px;border-top:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.5);font-size:10.5px;line-height:1.6}
@@ -95,7 +100,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .nav-item .badge{margin-left:auto;background:var(--red);color:#fff;font-size:11px;font-weight:700;border-radius:999px;min-width:19px;height:19px;display:grid;place-items:center;padding:0 5px}
 
 /* ---------- Topbar ---------- */
-.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surface) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;padding:12px 24px}
+.topbar{position:sticky;top:0;z-index:40;background:linear-gradient(180deg,#2e1065,#3b0764);border-bottom:1px solid #3b0764;display:flex;align-items:center;gap:12px;padding:12px 24px;
+  /* dark-purple header: local tokens re-map text/icons/search to light, high-contrast colors */
+  --text:#f4f6ff;--muted:#d6ccf5;--faint:#c4b8ee;--border:rgba(255,255,255,.22);--border-strong:rgba(255,255,255,.4);--surface:#3b0764;--surface-2:rgba(255,255,255,.1);--surface-3:rgba(255,255,255,.16);color:var(--text)}
 .icon-btn{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--muted);flex:none;position:relative;transition:background .15s}
 .icon-btn:hover{background:var(--surface-3);color:var(--text)}
 .icon-btn svg{width:18px;height:18px}
@@ -466,7 +473,7 @@ input[type="color"]{padding:3px;height:38px}
   <!-- ============ SIDEBAR ============ -->
   <aside class="sidebar" id="sidebar">
     <a class="brand" href="https://www.myworkday.com/elevancehealth/d/inst/1$37/247$207213.htmld" target="_blank" rel="noopener" title="Open my Workday profile">
-      <div><div class="brand-name">Enterprise Coordination of Benefits</div><div class="brand-tag">SBF - Payment Integrity</div></div>
+      <div><div class="brand-word" aria-label="eCOB"><span class="e">e</span>COB</div><div class="brand-name">Enterprise Coordination of Benefits</div><div class="brand-tag">Clinical - Specialized Business Functions</div><div class="brand-tag">Carelon Global Solutions Philippines</div></div>
     </a>
     <nav class="nav">
       <button class="nav-item" data-nav="dashboard"><span data-ic="home"></span>Dashboard</button>
@@ -495,6 +502,8 @@ input[type="color"]{padding:3px;height:38px}
     <header class="topbar">
       <button class="icon-btn" id="menuBtn" aria-label="Menu"><span data-ic="menu"></span></button>
       <h1 id="viewTitle">Dashboard</h1>
+      <button class="btn btn-primary" id="startCaseBtn" type="button" title="Go to eCOB Process and open CAQH, Pega FUSE and COB Guide and Reminders">Start Case</button>
+      <button class="btn" id="shiftBtn" type="button" style="background:#722f37;border-color:#722f37;color:#fff" title="Open Workday, the shift form, Outlook Calendar and Outlook Mail">Start/End Shift</button>
       <button class="search-btn" id="searchBtn"><span data-ic="search"></span><span>Search tasks, tools, records…</span><kbd>Ctrl K</kbd></button>
       <button class="icon-btn" id="bellBtn" aria-label="Notifications"><span data-ic="bell"></span><span class="dot" id="bellDot" hidden></span></button>
       <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode"><span data-ic="moon"></span></button>
@@ -822,6 +831,8 @@ table.data th{background:var(--surface-2);text-align:left;font-size:11px;text-tr
 table.data td{padding:8px 14px;border-bottom:1px solid var(--border);overflow:hidden;text-overflow:ellipsis}
 table.data tbody tr:hover{background:var(--surface-2)}
 table.data tbody tr:last-child td{border-bottom:0}
+table.st-grid td,table.st-grid th{text-align:center}
+table.st-grid td+td{border-left:1px solid var(--border)}
 td.code-cell{font-family:Consolas,"Courier New",monospace;font-weight:700;color:var(--brand)}
 .rule-pill{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.3px;padding:3px 10px;border-radius:999px;white-space:nowrap}
 .rule-pill.prohibited{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
@@ -885,13 +896,13 @@ footer{max-width:1360px;margin:0 auto;padding:0 20px 26px;color:var(--faint);fon
 .wf-yesno b.y{color:var(--ok)}.wf-yesno b.n{color:var(--warn)}
 .wf-tool{margin-top:10px;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);background:var(--surface);color:var(--brand);border-radius:9px;padding:7px 14px;font-size:12px;font-weight:650;cursor:pointer;font-family:inherit}
 .wf-tool:hover{box-shadow:var(--shadow-hover)}
-.pg-tools{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
-.pg-tool{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--border);border-radius:14px;background:var(--surface-2);cursor:pointer;flex:1 1 calc(25% - 9px);max-width:calc(25% - 9px);min-width:230px;transition:transform .15s,box-shadow .15s,border-color .15s}
+.pg-tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:14px}
+.pg-tool{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:14px;background:var(--surface-2);cursor:pointer;min-width:0;transition:transform .15s,box-shadow .15s,border-color .15s}
 .pg-tool:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);border-color:color-mix(in srgb,var(--purple) 35%,var(--border))}
-.pg-tool .t-ic{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:800;letter-spacing:.3px;flex:0 0 auto;position:relative;overflow:hidden}
+.pg-tool .t-ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:800;letter-spacing:.3px;flex:0 0 auto;position:relative;overflow:hidden}
 .pg-tool .t-ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:13px;background:#fff}
-.pg-tool .t-name{font-size:14px;font-weight:650;line-height:1.3;display:block}
-.pg-tool .t-sub{font-size:11px;color:var(--muted);margin-top:2px;display:block}
+.pg-tool .t-name{font-size:13.5px;font-weight:650;line-height:1.3;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-tool .t-sub{font-size:11px;color:var(--muted);margin-top:2px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pd-form{margin-top:14px;border:1px solid var(--border);border-radius:14px;padding:16px;background:var(--surface-2)}
 .pd-head{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px}
 .pd-f{flex:1;min-width:180px}
@@ -908,6 +919,7 @@ footer{max-width:1360px;margin:0 auto;padding:0 20px 26px;color:var(--faint);fon
 .pd-badge.p{background:var(--ok)}.pd-badge.s{background:var(--brand)}.pd-badge.t{background:#d97706}.pd-badge.q{background:#6b7280}
 .idc-in{width:100%;border:1px solid var(--border);border-radius:9px;padding:8px 11px;font-size:12.5px;font-family:inherit;background:var(--surface);color:var(--txt);box-sizing:border-box}
 .idc-in:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--ring)}
+.idc-in:disabled{background:var(--surface-2);color:var(--muted);opacity:.6;cursor:not-allowed}
 .idc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
 .idc-f label{display:block;font-size:10.5px;font-weight:700;color:var(--muted);margin-bottom:3px}
 .idc-plan{border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-top:10px}
@@ -950,13 +962,16 @@ summary::-webkit-details-marker{display:none}
 .scen-toggle:hover{box-shadow:var(--shadow-hover);border-color:color-mix(in srgb,var(--brand) 35%,var(--border))}
 details[open] .scen-toggle{background:var(--purple);color:#fff;border-color:var(--purple)}
 @media (max-width:960px){.glossary{grid-template-columns:1fr}.page-title{font-size:19px}}
-.df-tab{position:fixed;right:14px;top:96px;z-index:72;background:var(--purple);color:#fff;padding:11px 26px;border:0;border-radius:10px;font-size:13.5px;font-weight:700;letter-spacing:.5px;cursor:pointer;font-family:inherit;box-shadow:var(--shadow)}
-.df-tab:hover{filter:brightness(1.08)}
-.df-panel{position:fixed;right:14px;top:96px;bottom:100px;width:min(760px,calc(100vw - 80px));z-index:72;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;overflow:hidden}
-.df-head{display:flex;align-items:center;gap:8px;padding:11px 14px;background:var(--surface-2);border-bottom:1px solid var(--border);font-size:13px;font-weight:800}
-.df-hide{margin-left:auto;border:1px solid var(--border);background:var(--surface);color:var(--muted);border-radius:7px;width:22px;height:22px;display:grid;place-items:center;cursor:pointer;font-size:12px;line-height:1;font-family:inherit}
-.df-hide:hover{color:var(--brand);border-color:var(--brand)}
-.df-body{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:8px;align-content:start}
+.df-panel{position:relative;height:75vh;margin-bottom:22px;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
+.df-head{flex:none;display:flex;align-items:center;gap:8px;padding:11px 14px;background:linear-gradient(180deg,var(--navy-1),var(--navy-2));border-bottom:1px solid var(--navy-2);color:#fff;font-size:13px;font-weight:800}
+.df-body{flex:1;min-height:0;overflow:hidden;padding:12px 14px;display:flex;flex-direction:column;gap:12px}
+.df-card{border:1px solid var(--border);border-radius:12px;background:var(--surface);display:flex;flex-direction:column;min-height:0}
+.df-card-h{flex:none;padding:8px 12px;border-bottom:1px solid var(--border);font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--brand);background:var(--surface-2);border-radius:12px 12px 0 0}
+.df-card-b{overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-height:0}
+.df-pol{flex:1 1 auto}
+.df-find{flex:0 1 auto;max-height:45%;border-color:var(--purple);border-left:4px solid var(--purple)}
+.df-find .df-card-h{color:var(--purple)}
+.df-find .df-footpart{border:0;padding:0;background:none}
 .df-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .df-col{display:flex;flex-direction:column;gap:8px;min-width:0;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2)}
 .df-footpart{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;padding:10px;border:1px solid var(--purple);border-left:4px solid var(--purple);border-radius:10px;background:color-mix(in srgb,var(--purple) 6%,var(--surface))}
@@ -969,7 +984,20 @@ details[open] .scen-toggle{background:var(--purple);color:#fff;border-color:var(
 .df-f input,.df-f select,.df-f textarea{border:1px solid var(--border);border-radius:8px;background:var(--surface-2);color:var(--txt);font-size:12px;padding:6px 8px;font-family:inherit;min-width:0}
 .df-f textarea{resize:vertical;min-height:70px;font-family:Consolas,monospace;font-size:11px}
 .df-f input:focus,.df-f select:focus,.df-f textarea:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 3px color-mix(in srgb,var(--purple) 14%,transparent)}
-.df-foot{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--border);background:var(--surface-2)}
+/* dark cards (FUSE Policy Details = side-menu navy, FUSE Information = dark purple): local tokens re-map text/labels/inputs to light, high-contrast colors */
+.df-col.df-dark{--text:#f4f6ff;--txt:#f4f6ff;--muted:#c9d0f0;--brand:#ffffff;--border:rgba(255,255,255,.2);--surface:rgba(255,255,255,.07);--surface-2:rgba(255,255,255,.1);--ok:#4ade80;--warn:#fca5a5;--amber:#fcd34d;color:var(--text)}
+.df-col.df-fuse{--dk:var(--navy-2);background:linear-gradient(180deg,var(--navy-1),var(--navy-2));border-color:var(--navy-2)}
+.df-col.df-info{--dk:#3b0764;background:linear-gradient(180deg,#2e1065,#3b0764);border-color:#3b0764}
+.df-col.df-dark .df-f input,.df-col.df-dark .df-f select,.df-col.df-dark .df-f textarea{color:var(--text);border-color:rgba(255,255,255,.25)}
+.df-col.df-dark .df-f input::placeholder,.df-col.df-dark .df-f textarea::placeholder{color:rgba(255,255,255,.45)}
+.df-col.df-dark .df-f select option{background:var(--dk);color:#fff}
+.df-col.df-dark .df-f input:focus,.df-col.df-dark .df-f select:focus,.df-col.df-dark .df-f textarea:focus{border-color:#c4b5fd;box-shadow:0 0 0 3px rgba(196,181,253,.25)}
+.df-foot{flex:none;display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--border);background:var(--surface-2)}
+@media (min-width:1100px){
+  main{display:grid;grid-template-columns:minmax(0,1fr) clamp(380px,42%,760px);column-gap:18px;align-items:start}
+  main>*{grid-column:1}
+  main>.df-panel{grid-column:2;grid-row:1/span 99;position:sticky;top:76px;height:calc(100vh - 100px);margin-bottom:0;z-index:5}
+}
 </style>
 <main>
   <section class="card" style="margin-bottom:22px" aria-label="eCOB tools">
@@ -1228,35 +1256,35 @@ details[open] .scen-toggle{background:var(--purple);color:#fff;border-color:var(
     <p class="card-sub" style="margin-top:6px">Compare Anthem coverage with up to four other insurance policies — tertiary overlap segments shown below.</p>
     <div style="margin-top:12px">
         <div class="ov-grid">
-          <div class="ov-plan">
-            <h4>Anthem (Main)</h4>
+          <div class="ov-plan" id="ovP0">
+            <h4>FUSE (Anthem)</h4>
             <div class="ov-fields">
               <div class="ov-field"><label for="ovAnthemEff">Effective Date</label><input type="date" id="ovAnthemEff"></div>
               <div class="ov-field"><label for="ovAnthemEnd">End Date</label><input type="date" id="ovAnthemEnd"></div>
             </div>
           </div>
-          <div class="ov-plan">
+          <div class="ov-plan" id="ovP1">
             <h4><input class="ov-name" id="ovOther1Name" value="Other Insurance 1" aria-label="Other insurance 1 name" spellcheck="false"></h4>
             <div class="ov-fields">
               <div class="ov-field"><label for="ovOtherEff">Effective Date</label><input type="date" id="ovOtherEff"></div>
               <div class="ov-field"><label for="ovOtherEnd">End Date</label><input type="date" id="ovOtherEnd"></div>
             </div>
           </div>
-          <div class="ov-plan">
+          <div class="ov-plan" id="ovP2">
             <h4><input class="ov-name" id="ovOther2Name" value="Other Insurance 2" aria-label="Other insurance 2 name" spellcheck="false"> <span class="ov-optional">(optional)</span></h4>
             <div class="ov-fields">
               <div class="ov-field"><label for="ovOther2Eff">Effective Date</label><input type="date" id="ovOther2Eff"></div>
               <div class="ov-field"><label for="ovOther2End">End Date</label><input type="date" id="ovOther2End"></div>
             </div>
           </div>
-          <div class="ov-plan">
+          <div class="ov-plan" id="ovP3">
             <h4><input class="ov-name" id="ovOther3Name" value="Other Insurance 3" aria-label="Other insurance 3 name" spellcheck="false"> <span class="ov-optional">(optional)</span></h4>
             <div class="ov-fields">
               <div class="ov-field"><label for="ovOther3Eff">Effective Date</label><input type="date" id="ovOther3Eff"></div>
               <div class="ov-field"><label for="ovOther3End">End Date</label><input type="date" id="ovOther3End"></div>
             </div>
           </div>
-          <div class="ov-plan">
+          <div class="ov-plan" id="ovP4">
             <h4><input class="ov-name" id="ovOther4Name" value="Other Insurance 4" aria-label="Other insurance 4 name" spellcheck="false"> <span class="ov-optional">(optional)</span></h4>
             <div class="ov-fields">
               <div class="ov-field"><label for="ovOther4Eff">Effective Date</label><input type="date" id="ovOther4Eff"></div>
@@ -1302,7 +1330,7 @@ details[open] .scen-toggle{background:var(--purple);color:#fff;border-color:var(
       <div class="idc-f"><label>OI Effective Date</label><input class="idc-in" id="tnEff" placeholder="MM/DD/YYYY" maxlength="10"></div>
       <div class="idc-f"><label>OI End Date</label><input class="idc-in" id="tnEnd" value="CURR" maxlength="10"></div>
       <div class="idc-f"><label>Primacy Determination</label><input class="idc-in" id="tnPri" placeholder="BCBSTX P, ANTHEM S PER DND"></div>
-      <div class="idc-f"><label>Is RxBIN and PBM on CAQH?</label><select class="idc-in" id="tnRxFile"><option value="n">No</option><option value="y">Yes</option></select></div>
+      <div class="idc-f" id="tnRxAsk"><label>Is RxBIN and PBM on CAQH?</label><select class="idc-in" id="tnRxFile"><option value="n">No</option><option value="y">Yes</option></select></div>
       <div class="idc-f" id="tnCallAsk"><label>Phone call made?</label><select class="idc-in" id="tnCall"><option value="n">No</option><option value="y">Yes</option></select></div>
       <div class="idc-f" id="tnPortAsk"><label>PBM and RxBIN on Another Portal?</label><select class="idc-in" id="tnPort"><option value="n">No</option><option value="y">Yes</option></select></div>
       <div class="idc-f"><label>Domain ID</label><input class="idc-in" id="tnDom" placeholder="AL98734"></div>
@@ -1339,6 +1367,31 @@ details[open] .scen-toggle{background:var(--purple);color:#fff;border-color:var(
     </div>
     <textarea id="tnOut" readonly rows="3" spellcheck="false" style="width:100%;margin-top:10px;resize:vertical;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--txt);font:12.5px/1.6 Consolas,'Courier New',monospace;padding:10px 12px;box-sizing:border-box"></textarea>
     <div id="tnLines"></div>
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
+      <p style="margin:0 0 8px;font-size:12.5px;font-weight:700">What to Encode:</p>
+      <ul style="margin:0;padding-left:20px;font-size:12.5px;line-height:1.7">
+        <li><b>Group ID /Policy ID</b>
+          <ul style="margin:4px 0;padding-left:18px;list-style:circle">
+            <li>Anthem <b>P</b>, Secondary INS will be encoded in Group/Policy ID</li>
+            <li>Anthem <b>S</b>, Primacy INS will be encoded in Group/Policy ID</li>
+            <li>Anthem <b>T</b>, Primacy INS will be encoded in Group/Policy ID</li>
+            <li>Anthem <b>Q</b>, Primacy INS will be encoded in Group/Policy ID</li>
+          </ul>
+        </li>
+        <li><b>Policy Type</b>
+          <ul style="margin:4px 0;padding-left:18px;list-style:circle">
+            <li>Fixed to <span class="code">MED</span> (Medical)</li>
+          </ul>
+        </li>
+        <li><b>COB Type</b>
+          <ul style="margin:4px 0;padding-left:18px;list-style:circle">
+            <li>If COB Type "C" – Policy ID Field should have Prefix.</li>
+            <li>If COB Type "D" – Do not use Prefix for 2 Anthem Plans.</li>
+            <li>If COB Type "C" – We Use Prefix for 2 Anthem Plans (1 Regular + 1 JAA)</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
     </div>
   </section>
 
@@ -1729,8 +1782,54 @@ details[open] .scen-toggle{background:var(--purple);color:#fff;border-color:var(
 
   <section class="card" style="margin-bottom:22px" aria-label="Call guide to other insurance">
     <h2 class="card-title">Call Guide to Other Insurance</h2>
+    <p style="margin:12px 0 8px;font-size:12px;font-weight:600;color:var(--muted)">Individual Plans that need further verification:</p>
+    <div class="table-wrap">
+      <table class="data st-grid" id="stPlans" style="min-width:0;table-layout:fixed" aria-label="States with individual plans that need further verification">
+        <thead><tr><th colspan="4">State Plans</th></tr></thead>
+        <tbody>
+          <tr><td class="code-cell">AK</td><td class="code-cell">FL</td><td class="code-cell">HI</td><td class="code-cell">ID</td></tr>
+          <tr><td class="code-cell">ME</td><td class="code-cell">MS</td><td class="code-cell">NM</td><td class="code-cell">PA</td></tr>
+          <tr><td class="code-cell">VT</td><td class="code-cell">VA</td><td class="code-cell">DC</td><td class="code-cell">NV</td></tr>
+        </tbody>
+      </table>
+    </div>
     <div style="margin-top:12px;border:1px solid var(--border);border-radius:10px;padding:10px 14px;background:var(--surface-2)">
-      <h3 data-coll="bcbsCard" style="cursor:pointer;display:flex;align-items:center;margin:0;font-size:13px;font-weight:700" tabindex="0">Blue Plans (BCBS)<span class="coll-caret" style="margin-left:auto;font-size:12px;color:var(--muted);transition:transform .2s">▸</span></h3>
+      <h3 style="margin:0;font-size:13px;font-weight:700">General Script Guide</h3>
+      <div id="scriptCard" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,280px);gap:16px;align-items:start;margin-top:8px">
+        <div>
+        <p style="margin:0 0 6px;font-size:12px;font-weight:600;color:var(--muted)">OI Opening Spiel:</p>
+        <p style="margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-left:4px solid var(--purple);border-radius:8px;background:var(--surface);font-size:12.5px;font-style:italic">"Good Day! My name is ___________, and I'm calling on behalf of Anthem Blue Cross Blue Shield to verify eligibility and Coordination of Benefits information for a mutual member."</p>
+        <p style="margin:0 0 6px;font-size:12px;font-weight:600;color:var(--muted)">Eligibility Questionnaire:</p>
+        <ul style="margin:0 0 12px;padding-left:20px;font-size:12.5px;line-height:1.7">
+          <li>Can you confirm whether the member has active medical coverage?</li>
+          <li>What are the effective and termination dates?</li>
+          <li>Has coverage been continuous?</li>
+        </ul>
+        <p style="margin:0 0 6px;font-size:12px;font-weight:600;color:var(--muted)">Eligibility Questionnaire:</p>
+        <ul style="margin:0 0 12px;padding-left:20px;font-size:12.5px;line-height:1.7">
+          <li>Is the Member under HSA Plan?</li>
+          <li>What is the Funding Type of this Member?</li>
+          <li>Is the Member part of an ASO/ASC Group or Fully Insured?</li>
+          <li>Does the policy allow Coordination of Benefits?</li>
+        </ul>
+        <p style="margin:0 0 6px;font-size:12px;font-weight:600;color:var(--muted)">COB/RX Questionnaire:</p>
+        <ul style="margin:0 0 12px;padding-left:20px;font-size:12.5px;line-height:1.7">
+          <li>Are there any special COB provisions or exclusions?</li>
+          <li>Does the member have prescription drug coverage?</li>
+          <li>Who administers the pharmacy benefits?</li>
+          <li>Can I ask for the RxBIN of the Pharmacy Benefit Manager?</li>
+        </ul>
+        <p style="margin:0 0 6px;font-size:12px;font-weight:600;color:var(--muted)">Ending Spiel:</p>
+        <p style="margin:0 0 4px;padding:10px 12px;border:1px solid var(--border);border-left:4px solid var(--purple);border-radius:8px;background:var(--surface);font-size:12.5px;font-style:italic">"Thank you for verifying that information. May I have the first initial of your last name and a call reference number for our documentation purposes?"</p>
+        </div>
+        <div style="border-left:1px solid var(--border-strong,var(--border));padding-left:16px;align-self:stretch">
+          <p style="margin:0 0 6px;font-size:12px;font-weight:600;color:var(--muted)">Keynotes Concepts &amp; Phone Scripts:</p>
+          <div id="ccBtns" style="display:flex;flex-direction:column;gap:6px"></div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:12px;border:1px solid var(--border);border-radius:10px;padding:10px 14px;background:var(--surface-2)">
+      <h3 data-coll="bcbsCard" style="cursor:pointer;display:flex;align-items:center;margin:0;font-size:13px;font-weight:700" tabindex="0">HIPAA Verification Details for Blue Plans (BCBS)<span class="coll-caret" style="margin-left:auto;font-size:12px;color:var(--muted);transition:transform .2s">▸</span></h3>
       <div id="bcbsCard" hidden>
         <p style="margin:8px 0 10px;font-size:12px;font-weight:600;color:var(--muted)">Commonly Asked Question in Calls:</p>
         <ul style="margin:0;padding-left:20px;font-size:12.5px;line-height:1.7">
@@ -1744,7 +1843,7 @@ details[open] .scen-toggle{background:var(--purple);color:#fff;border-color:var(
       </div>
     </div>
     <div style="margin-top:12px;border:1px solid var(--border);border-radius:10px;padding:10px 14px;background:var(--surface-2)">
-      <h3 data-coll="oiInsCard" style="cursor:pointer;display:flex;align-items:center;margin:0;font-size:13px;font-weight:700" tabindex="0">Other Insurance<span class="coll-caret" style="margin-left:auto;font-size:12px;color:var(--muted);transition:transform .2s">▸</span></h3>
+      <h3 data-coll="oiInsCard" style="cursor:pointer;display:flex;align-items:center;margin:0;font-size:13px;font-weight:700" tabindex="0">HIPAA Verification Details for Other Insurance<span class="coll-caret" style="margin-left:auto;font-size:12px;color:var(--muted);transition:transform .2s">▸</span></h3>
       <div id="oiInsCard" hidden>
         <p style="margin:8px 0 8px;font-size:12px;font-weight:600;color:var(--muted)">List of Insurance:</p>
         <ul style="margin:0 0 10px;padding-left:20px;font-size:12.5px;line-height:1.7">
@@ -1768,7 +1867,7 @@ details[open] .scen-toggle{background:var(--purple);color:#fff;border-color:var(
       </div>
     </div>
     <div style="margin-top:12px;border:1px solid var(--border);border-radius:10px;padding:10px 14px;background:var(--surface-2)">
-      <h3 data-coll="umpcCard" style="cursor:pointer;display:flex;align-items:center;margin:0;font-size:13px;font-weight:700" tabindex="0">UMPC<span class="coll-caret" style="margin-left:auto;font-size:12px;color:var(--muted);transition:transform .2s">▸</span></h3>
+      <h3 data-coll="umpcCard" style="cursor:pointer;display:flex;align-items:center;margin:0;font-size:13px;font-weight:700" tabindex="0">HIPAA Verification Details for UMPC<span class="coll-caret" style="margin-left:auto;font-size:12px;color:var(--muted);transition:transform .2s">▸</span></h3>
       <div id="umpcCard" hidden>
         <p style="margin:8px 0 10px;font-size:12px;font-weight:600;color:var(--muted)">Commonly Asked Question in Calls:</p>
         <ul style="margin:0;padding-left:20px;font-size:12.5px;line-height:1.7">
@@ -1784,21 +1883,37 @@ details[open] .scen-toggle{background:var(--purple);color:#fff;border-color:var(
     <div style="border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--surface-2)">
       <div style="display:flex;align-items:center;gap:8px">
         <h3 style="margin:0;font-size:13px;font-weight:700">Live Call Notes</h3>
+        <label style="display:inline-flex;align-items:center;gap:6px;margin-left:10px;font-size:11.5px;font-weight:600;color:var(--muted);cursor:pointer"><input type="checkbox" id="cgEnable" style="width:15px;height:15px;margin:0;accent-color:var(--purple);cursor:pointer">Enable fields</label>
         <button class="wf-tool" id="cgHistBtn" type="button" style="margin:0 0 0 auto;padding:4px 11px;font-size:10.5px">History</button>
+        <button class="wf-tool" id="cgClear" type="button" title="Save to history and clear the form" style="margin:0;padding:4px 11px;font-size:10.5px">Clear</button>
       </div>
       <div class="idc-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px">
+        <div class="idc-f" style="grid-column:1/-1"><label>FUSE CASE ID</label><input class="idc-in cg-in" id="cgCase" placeholder="OHI-24281238"></div>
         <div class="idc-f"><label>REP NAME <span class="pd-hint">(First Name, First Initial of Last Name)</span></label><input class="idc-in cg-in" id="cgRep" placeholder="JANE S."></div>
         <div class="idc-f"><label>REP PHONE</label><input class="idc-in cg-in" id="cgPhone" placeholder="800-000-0000"></div>
         <div class="idc-f"><label>COVERAGE DATES</label><input class="idc-in cg-in" id="cgCov" placeholder="MM/DD/YYYY - MM/DD/YYYY"></div>
         <div class="idc-f"><label>PHARMACY BENEFIT MANAGER (PBM)</label><input class="idc-in cg-in" id="cgPbm" placeholder="CVS Caremark"></div>
         <div class="idc-f"><label>RXBIN</label><input class="idc-in cg-in" id="cgRx" placeholder="123456"></div>
         <div class="idc-f"><label>CALL REF#</label><input class="idc-in cg-in" id="cgRef" placeholder="1234"></div>
+        <div class="idc-f" style="grid-column:1/-1"><label>OI REMARKS</label><textarea class="idc-in cg-in" id="cgRemarks" rows="3" placeholder="Additional notes from the other insurance…" style="resize:vertical;min-height:64px;font-family:inherit"></textarea></div>
       </div>
     </div>
   </section>
 
   <div style="height:32px" aria-hidden="true"></div>
 
+  <div class="mx-ov" id="stPlanMx" hidden>
+    <div class="mx-box" role="dialog" aria-labelledby="stPlanTitle" style="max-width:640px">
+      <div class="mx-head"><h3 id="stPlanTitle">State COB Guidelines</h3><button class="mx-x" id="stPlanMxX" aria-label="Close">✕</button></div>
+      <div class="mx-body" id="stPlanBody"></div>
+    </div>
+  </div>
+  <div class="mx-ov" id="ccMx" hidden>
+    <div class="mx-box" role="dialog" aria-labelledby="ccTitle" style="max-width:720px">
+      <div class="mx-head"><h3 id="ccTitle">eCOB Concept</h3><button class="mx-x" id="ccMxX" aria-label="Close">✕</button></div>
+      <div class="mx-body" id="ccBody"></div>
+    </div>
+  </div>
   <section class="card" aria-label="Glossary">
     <h2 class="card-title" data-coll="glossList" style="cursor:pointer;display:flex;align-items:center" tabindex="0">Quick Glossary<span class="coll-caret" style="margin-left:auto;font-size:12px;color:var(--muted);transition:transform .2s">▸</span></h2>
     <div id="glossList" hidden><p class="card-sub" style="margin-top:8px">Terms you’ll see in the queue every day.</p>
@@ -1914,7 +2029,7 @@ details[open] .scen-toggle{background:var(--purple);color:#fff;border-color:var(
   </div>
   <div class="mx-ov" id="oadMx" hidden>
     <div class="mx-box" role="dialog" aria-label="Overage Dependent OAD Primacy Rules" style="max-width:980px">
-      <div class="mx-head"><h3>Overage Dependent (OAD) Primacy Rules</h3><button class="mx-x" id="oadMxX" aria-label="Close">✕</button></div>
+      <div class="mx-head"><h3>Overage Dependent (OAD) Primacy Rules</h3><a href="https://eshare.elevancehealth.com/home/tools/FileDetail.cfm?objectid=3446683c-960e-45d8-b7e8-d46762928129&returnLabel=Knowledge%20Library%20Search&returnUrl=%2Fhome%2Ftools%2Fsearch%2Ecfm%3FqCollection%3Desharehome%26q%3DOAD%2BPrimacy%2BRules%2B%25E2%2580%2593%2BCB%2BQRG%26advancedSearch%3Dfalse%26sort%3Drelevance%26pagesize%3D15%26qTitle%3DNO%26qType%3Dall" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:#fff;text-decoration:none;padding:4px 10px;border:1px solid rgba(255,255,255,.45);border-radius:8px;flex:none;margin-left:auto;margin-right:8px"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>Article</a><button class="mx-x" id="oadMxX" aria-label="Close">✕</button></div>
       <div class="mx-body">
         <p class="card-sub" style="margin:0 0 12px">From the OAD Primacy Rules – CB QRG (rev. 04/23/2026) — which plan pays first when an overage dependent has multiple coverages.</p>
         <ul class="rules">
@@ -1943,7 +2058,7 @@ details[open] .scen-toggle{background:var(--purple);color:#fff;border-color:var(
   </div>
   <div class="mx-ov" id="ltMx" hidden>
     <div class="mx-box" role="dialog" aria-label="Dependent and OAD Letters FUSE" style="max-width:900px">
-      <div class="mx-head"><h3>Dependent &amp; OAD Letters — FUSE</h3><button class="mx-x" id="ltMxX" aria-label="Close">✕</button></div>
+      <div class="mx-head"><h3>Dependent &amp; OAD Letters — FUSE</h3><a href="https://eshare.elevancehealth.com/home/sites/operations/Pages/COB/ECOB/FileDetail.cfm?objectid=efc68f9b-5af6-4068-9fcf-210c5c657194&returnLabel=COB%20-%20Coordination%20of%20Benefits%20Search&returnUrl=%2Fhome%2Fsites%2Foperations%2FPages%2FCOB%2FECOB%2Fsearch%2Ecfm%3FqCollection%3Dcobcoordinationofbenefits%26q%3DDetermine%2Bwhich%2Bletter%26advancedSearch%3Dfalse%26sort%3Drelevance%26pagesize%3D15%26qTitle%3DNO%26qType%3Dall" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:#fff;text-decoration:none;padding:4px 10px;border:1px solid rgba(255,255,255,.45);border-radius:8px;flex:none;margin-left:auto;margin-right:8px"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>Article</a><button class="mx-x" id="ltMxX" aria-label="Close">✕</button></div>
       <div class="mx-body">
         <p class="card-sub" style="margin:0 0 12px">From “Determine Which Letter to Send a Dependent – CB” (rev. 08/04/2026) — which COB letter to send, and when.</p>
         <ul class="rules">
@@ -2061,14 +2176,24 @@ details[open] .scen-toggle{background:var(--purple);color:#fff;border-color:var(
       </div>
     </div>
   </div>
-  <button class="df-tab" id="dfTab" type="button">Case Draft ›</button>
-  <div class="df-panel" id="dfPanel" hidden>
-    <div class="df-head">Case Draft Notes<button class="df-hide" id="dfHide" type="button" aria-label="Collapse draft panel">›</button></div>
+  <div class="df-panel" id="dfPanel">
+    <div class="df-head">Case Draft Notes
+      <div style="margin-left:auto;display:flex;gap:6px">
+        <button class="wf-tool" id="dfCopy" type="button" style="background:var(--purple);color:#fff;border-color:var(--purple);margin:0;padding:5px 12px;font-size:11.5px">Copy Draft</button>
+        <button class="wf-tool" id="dfHistBtn" type="button" style="color:var(--muted);margin:0;padding:5px 12px;font-size:11.5px">History</button>
+        <button class="wf-tool" id="dfClear" type="button" style="color:var(--muted);margin:0;padding:5px 12px;font-size:11.5px">Clear</button>
+      </div>
+    </div>
     <div class="df-body" id="dfBody"></div>
-    <div class="df-foot">
-      <button class="wf-tool" id="dfCopy" type="button" style="background:var(--purple);color:#fff;border-color:var(--purple);margin:0">Copy Draft</button>
-      <button class="wf-tool" id="dfHistBtn" type="button" style="color:var(--muted);margin:0">History</button>
-      <button class="wf-tool" id="dfClear" type="button" style="color:var(--muted);margin:0">Clear</button>
+  </div>
+  <div class="mx-ov" id="dfRxMx" hidden>
+    <div class="mx-box" role="alertdialog" aria-labelledby="dfRxTitle" aria-describedby="dfRxMsg" style="max-width:480px">
+      <div class="mx-head"><h3 id="dfRxTitle">RxVendor Notice</h3></div>
+      <div class="mx-body">
+        <div id="dfRxMsg" style="padding:12px 14px;border:1px solid var(--border);border-left:4px solid var(--warn);border-radius:8px;background:var(--surface-2);font-size:13px;line-height:1.5"></div>
+        <div id="dfRxSub" style="margin-top:8px;font-size:11.5px;color:var(--muted);line-height:1.5"></div>
+        <div style="display:flex;justify-content:flex-end;margin-top:14px"><button class="wf-tool" id="dfRxAck" type="button" style="margin:0;background:var(--purple);color:#fff;border-color:var(--purple)">Acknowledge</button></div>
+      </div>
     </div>
   </div>
   <div class="mx-ov" id="dfHistMx" hidden>
@@ -3412,12 +3537,11 @@ function renderProcess(){
     const tnRxFile=q('#tnRxFile');
     tnAnthem.addEventListener('change',()=>{q('#tnHsaWrap').hidden=tnAnthem.value!=='y'});
     const tnPort=q('#tnPort');
-    tnRxFile.addEventListener('change',()=>{const on=tnRxFile.value==='y';
-      q('#tnPbmWrap').hidden=!on;q('#tnCallAsk').hidden=on;q('#tnPortAsk').hidden=on;
-      q('#tnCallWrap').hidden=on||tnCall.value!=='y';
-      q('#tnPortWrap').hidden=on||tnPort.value!=='y'});
-    tnCall.addEventListener('change',()=>{q('#tnCallWrap').hidden=tnCall.value!=='y'});
-    tnPort.addEventListener('change',()=>{q('#tnPortWrap').hidden=tnPort.value!=='y'});
+    /* path visibility: CAQH = Yes hides Phone call + Another Portal; Phone call = Yes hides CAQH + Another Portal (CAQH wins if both) */
+    const tnVis=()=>{const rx=tnRxFile.value==='y',call=!rx&&tnCall.value==='y',port=tnPort.value==='y';
+      q('#tnRxAsk').hidden=call;q('#tnCallAsk').hidden=rx;q('#tnPortAsk').hidden=rx||call;
+      q('#tnPbmWrap').hidden=!rx;q('#tnCallWrap').hidden=!call;q('#tnPortWrap').hidden=rx||call||!port};
+    [tnRxFile,tnCall,tnPort].forEach(s=>s.addEventListener('change',tnVis));
     q('#tnPortUsed').addEventListener('input',e=>{
       const s=root.querySelectorAll('.tn-src');if(s[1])s[1].value=e.target.value.trim().toUpperCase()});
     tnRxHas.addEventListener('change',()=>{const on=tnRxHas.value==='y';q('#tnCallRxWrap').hidden=!on;q('#tnCallPharmWrap').hidden=!on});
@@ -3426,6 +3550,17 @@ function renderProcess(){
     const tnLoad=()=>{let h=[];try{h=JSON.parse(localStorage.getItem(TNHK)||'[]')}catch(e){h=[]}
       const now=Date.now();h=h.filter(x=>now-x.d<3*864e5);
       localStorage.setItem(TNHK,JSON.stringify(h));return h};
+    /* Domain ID — remembers previously used IDs (suggestions) and auto-fills the most recent one */
+    const TNDK=KEY+'.tnDoms',tnDomEl=q('#tnDom');
+    const tnDoms=()=>{let d=[];try{d=JSON.parse(localStorage.getItem(TNDK)||'[]')}catch(e){d=[]}
+      tnLoad().forEach(x=>{const v=((x.f&&x.f.dom)||'').trim().toUpperCase();if(v&&!d.includes(v))d.push(v)});return d};
+    const tnDomList=()=>{const dl=q('#tnDomList');if(dl)dl.innerHTML=tnDoms().map(v=>'<option value="'+escg(v)+'">').join('')};
+    const tnDomRemember=()=>{const v=tnG('tnDom').toUpperCase();if(!v)return;
+      localStorage.setItem(TNDK,JSON.stringify([v,...tnDoms().filter(x=>x!==v)].slice(0,10)));tnDomList()};
+    const tnDomFill=()=>{if(tnDomEl&&!tnDomEl.value.trim())tnDomEl.value=tnDoms()[0]||''};
+    if(tnDomEl){tnDomEl.setAttribute('list','tnDomList');tnDomEl.setAttribute('autocomplete','off');
+      tnDomEl.insertAdjacentHTML('afterend','<datalist id="tnDomList"></datalist>');
+      tnDomList();tnDomFill();tnDomEl.addEventListener('change',tnDomRemember)}
     /* wrap to 75-char mainframe lines — never split inside a word */
     const tnWrap=t=>{const ws=t.split(/\s+/).filter(Boolean),ls=[];let cur='';
       ws.forEach(w=>{const c=cur?cur+' '+w:w;if(c.length<=75)cur=c;else{if(cur)ls.push(cur);cur=w}});
@@ -3446,18 +3581,24 @@ function renderProcess(){
       rep:tnG('tnRep'),ref:tnG('tnRef'),rxHas:tnRxHas.value,rxCall:tnG('tnRxCall'),pharmCall:tnG('tnPharmCall'),
       port:tnPort.value,portRx:tnG('tnPortRx'),portPharm:tnG('tnPortPharm'),portUsed:tnG('tnPortUsed'),
       pharm:tnG('tnPharm'),rx:tnG('tnRx'),dom:tnG('tnDom'),date:tnG('tnDate')});
+    /* linked fields across the CAQH / Phone call / Another Portal paths: pharmacy name and RxBin share one value */
+    const TN_LINKS=[['tnPharm','tnPharmCall','tnPortPharm'],['tnRx','tnRxCall','tnPortRx']];
+    TN_LINKS.forEach(g=>g.forEach(id=>{const el=q('#'+id);
+      if(el)el.addEventListener('input',()=>g.forEach(o=>{const t=q('#'+o);if(t&&t!==el)t.value=el.value}))}));
+    const tnLinkFill=()=>TN_LINKS.forEach(g=>{const v=g.map(tnG).find(Boolean)||'';g.forEach(id=>{const el=q('#'+id);if(el)el.value=v})});
     const tnApply=f=>{if(!f)return;
       [...root.querySelectorAll('.tn-src')].forEach((i,x)=>{i.value=(f.src||[])[x]||''});
       const set=(id,v)=>{const el=q('#'+id);if(el)el.value=v||''};
       set('tnCase',f.case);set('tnSub',f.sub);set('tnDob',f.dob);set('tnEff',f.eff);set('tnEnd',f.end||'CURR');set('tnPri',f.pri);
       set('tnRep',f.rep);set('tnRef',f.ref);set('tnPharm',f.pharm);set('tnRx',f.rx);set('tnRxCall',f.rxCall);set('tnPharmCall',f.pharmCall);
-      set('tnPortRx',f.portRx);set('tnPortPharm',f.portPharm);set('tnPortUsed',f.portUsed);
-      set('tnDom',f.dom);set('tnDate',f.date);
+      set('tnPortRx',f.portRx);set('tnPortPharm',f.portPharm);set('tnPortUsed',f.portUsed);tnLinkFill();
+      set('tnDom',f.dom);tnDomFill();set('tnDate',f.date);
       tnAnthem.value=f.anthem||'n';q('#tnHsa').value=f.hsa||'Y';tnRxFile.value=f.rxFile||'n';tnCall.value=f.call||'n';tnRxHas.value=f.rxHas||'n';tnPort.value=f.port||'n';
-      q('#tnHsaWrap').hidden=tnAnthem.value!=='y';
-      const on=tnRxFile.value==='y';q('#tnPbmWrap').hidden=!on;q('#tnCallAsk').hidden=on;q('#tnPortAsk').hidden=on;q('#tnCallWrap').hidden=on||tnCall.value!=='y';
-      q('#tnPortWrap').hidden=on||tnPort.value!=='y';
+      q('#tnHsaWrap').hidden=tnAnthem.value!=='y';tnAnthem.dispatchEvent(new Event('change'));
+      tnVis();
       const rxo=tnRxHas.value==='y';q('#tnCallRxWrap').hidden=!rxo;q('#tnCallPharmWrap').hidden=!rxo;
+      q('#tnCase').dispatchEvent(new Event('input'));tnCall.dispatchEvent(new Event('call-sync'));
+      ['tnRep','tnRef','tnPharmCall','tnRxCall'].forEach(id=>q('#'+id).dispatchEvent(new Event('tn-sync')));
       if(f.t)tnOut.value=f.t;renderOut()};
     /* parse a generated note back into fields — used for history entries without a snapshot */
     const tnParse=t=>{const f={src:[],pri:''},segs=t.split(' | ').map(s=>s.trim()).filter(Boolean);
@@ -3540,6 +3681,7 @@ function renderProcess(){
       }
       if(tnG('tnDom'))seg.push(tnG('tnDom'));
       if(tnG('tnDate'))seg.push(tnG('tnDate'));
+      tnDomRemember();
       tnOut.value=seg.join(' | ').toUpperCase();renderOut();tnOut.focus();tnOut.select();
       const f=tnFields(),key=(f.case||'').trim().toUpperCase();
       let h=tnLoad();
@@ -3554,10 +3696,10 @@ function renderProcess(){
     q('#tnReset').addEventListener('click',()=>{
       root.querySelectorAll('.tn-src').forEach((i,x)=>{i.value=x===0?'CAQH':''});
       ['tnCase','tnSub','tnDob','tnEff','tnPri','tnRep','tnRef','tnPharm','tnRx','tnRxCall','tnPharmCall','tnPortRx','tnPortPharm','tnPortUsed','tnDom','tnDate'].forEach(id=>{q('#'+id).value=''});
-      q('#tnEnd').value='CURR';
+      q('#tnEnd').value='CURR';tnDomFill();q('#tnCase').dispatchEvent(new Event('input'));
       tnAnthem.value='n';tnRxFile.value='n';tnCall.value='n';tnRxHas.value='n';tnPort.value='n';q('#tnHsa').value='Y';
-      q('#tnPortWrap').hidden=true;
-      q('#tnHsaWrap').hidden=true;q('#tnPbmWrap').hidden=true;q('#tnCallAsk').hidden=false;q('#tnPortAsk').hidden=false;q('#tnCallWrap').hidden=true;q('#tnCallRxWrap').hidden=true;q('#tnCallPharmWrap').hidden=true;
+      q('#tnHsaWrap').hidden=true;q('#tnCallRxWrap').hidden=true;q('#tnCallPharmWrap').hidden=true;tnVis();
+      tnAnthem.dispatchEvent(new Event('hsa-resync'));tnCall.dispatchEvent(new Event('call-sync'));
       const td=q('#tnDate'),n=new Date();td.value=String(n.getMonth()+1).padStart(2,'0')+String(n.getDate()).padStart(2,'0')+n.getFullYear();
       tnOut.value='';renderOut()});
   }
@@ -3574,7 +3716,7 @@ function renderProcess(){
         :'<span style="padding:6px 12px;border-radius:8px;background:var(--green-soft,#dcf3e6);color:var(--ok)">Please Check the Funding Type and Anthem Rx Vendor</span>'};
     rxlbEnd.addEventListener('input',upd);rxlbSys.addEventListener('input',upd);upd()}
   /* ---------- Call Guide — auto-save call log (one entry per Call Ref#) ---------- */
-  const cgIds=['cgRep','cgPhone','cgCov','cgPbm','cgRx','cgRef'];
+  const cgIds=['cgCase','cgRep','cgPhone','cgCov','cgPbm','cgRx','cgRef','cgRemarks'];
   const CGK=KEY+'.callGuide',CGHK=CGK+'.hist';
   let cgState={};try{cgState=JSON.parse(localStorage.getItem(CGK)||'{}')}catch(e){cgState={}}
   const cgHistLoad=()=>{let h=[];try{h=JSON.parse(localStorage.getItem(CGHK)||'[]')}catch(e){h=[]}
@@ -3582,19 +3724,57 @@ function renderProcess(){
     if(k.length!==h.length)localStorage.setItem(CGHK,JSON.stringify(k));
     return k};
   const cgFill=()=>cgIds.forEach(id=>{const el=q('#'+id);if(el)el.value=cgState[id]||''});
-  const cgSave=()=>{localStorage.setItem(CGK,JSON.stringify(cgState));
-    const key=(cgState.cgRef||'').trim().toUpperCase();
-    if(!key)return;
-    const h=cgHistLoad().filter(x=>(((x.f&&x.f.cgRef)||'').trim().toUpperCase())!==key);
-    h.unshift({f:Object.assign({},cgState),d:Date.now()});
-    localStorage.setItem(CGHK,JSON.stringify(h.slice(0,30)))};
+  /* log rules: saved only when FUSE CASE ID is present — one entry per Case ID + Call Ref# (same case, different ref = new entry);
+     Case ID only is saved too and gets replaced once a Ref# is added; no Case ID (with or without Ref#) = not saved */
+  const cgUp=v=>(v||'').trim().toUpperCase();
+  let cgLogT=0;
+  const cgLog=()=>{clearTimeout(cgLogT);cgLogT=0;
+    const f={};cgIds.forEach(id=>{const v=(cgState[id]||'').trim();if(v)f[id]=v});
+    const cs=cgUp(f.cgCase),rf=cgUp(f.cgRef);if(!cs)return false;
+    let h=cgHistLoad();const same=x=>cgUp(x.f&&x.f.cgCase)===cs,ref=x=>cgUp(x.f&&x.f.cgRef);
+    if(!rf&&h.some(x=>same(x)&&ref(x)))return true; /* case already logged with a Ref# */
+    h=h.filter(x=>!(same(x)&&(ref(x)===rf||!ref(x))));
+    h.unshift({f,d:Date.now()});localStorage.setItem(CGHK,JSON.stringify(h.slice(0,30)));return true};
+  const cgLogSoon=()=>{clearTimeout(cgLogT);cgLogT=setTimeout(cgLog,1500)};
+  const cgSave=()=>{localStorage.setItem(CGK,JSON.stringify(cgState));cgLogSoon()};
   cgFill();
   cgIds.forEach(id=>{const el=q('#'+id);
-    if(el)el.addEventListener('input',()=>{cgState[id]=el.value;cgSave()})});
+    if(el){el.addEventListener('input',()=>{cgState[id]=el.value;cgSave()});el.addEventListener('change',cgLog)}});
+  window.addEventListener('beforeunload',()=>{if(cgLogT)cgLog()});
+  /* Enable checkbox — Live Call Notes fields are greyed out / disabled until checked (remembered) */
+  const cgEnable=q('#cgEnable'),CGEK=CGK+'.enabled';
+  const cgLock=()=>{const on=!!(cgEnable&&cgEnable.checked);cgIds.forEach(id=>{const el=q('#'+id);if(el)el.disabled=!on})};
+  /* ...and it mirrors New LL Record "Phone call made?" both ways (checked = Yes) */
+  const tnCallSel=q('#tnCall');
+  const cgSetEnable=on=>{if(!cgEnable)return;cgEnable.checked=on;localStorage.setItem(CGEK,on?'1':'0');cgLock()};
+  const callFromCg=()=>{if(!tnCallSel||!cgEnable)return;tnCallSel.value=cgEnable.checked?'y':'n';tnCallSel.dispatchEvent(new Event('change'))};
+  if(cgEnable){cgEnable.checked=localStorage.getItem(CGEK)==='1';
+    cgEnable.addEventListener('change',()=>{cgSetEnable(cgEnable.checked);callFromCg()})}
+  if(tnCallSel)['change','call-sync'].forEach(ev=>tnCallSel.addEventListener(ev,()=>cgSetEnable(tnCallSel.value==='y')));
+  cgLock();if(cgEnable&&cgEnable.checked)callFromCg();
+  /* Live Call Notes <-> New LL Record: Rep Name, Call Ref#, PBM = Pharmacy Name, RxBIN = RxBin (both ways) */
+  const CG_TN={cgRep:['tnRep'],cgRef:['tnRef'],cgPbm:['tnPharm','tnPharmCall','tnPortPharm'],cgRx:['tnRx','tnRxCall','tnPortRx']};
+  const tnRxHasSel=q('#tnRxHas');
+  const cgRxTrigger=()=>{if(tnRxHasSel&&tnRxHasSel.value!=='y'&&((cgState.cgPbm||'').trim()||(cgState.cgRx||'').trim())){tnRxHasSel.value='y';tnRxHasSel.dispatchEvent(new Event('change'))}};
+  const cgPush=id=>{const v=cgState[id]||'';CG_TN[id].forEach(t=>{const el=q('#'+t);if(el)el.value=v})};
+  const cgPushAll=()=>{Object.keys(CG_TN).forEach(id=>{if((cgState[id]||'').trim())cgPush(id)});cgRxTrigger()};
+  const cgTake=(id,te,keepIfEmpty)=>{const c=q('#'+id);if(!c||(keepIfEmpty&&!te.value.trim()))return;c.value=te.value;cgState[id]=te.value;cgSave()};
+  Object.keys(CG_TN).forEach(id=>{const el=q('#'+id);
+    if(el)el.addEventListener('input',()=>{cgPush(id);cgRxTrigger()});
+    CG_TN[id].forEach(t=>{const te=q('#'+t);if(!te)return;
+      te.addEventListener('input',()=>cgTake(id,te,false));
+      te.addEventListener('tn-sync',()=>cgTake(id,te,true))})});
+  cgPushAll();
+  /* Clear — saves the current call log to history (same rules: needs a FUSE CASE ID), then empties the form */
+  const cgClearBtn=q('#cgClear');
+  if(cgClearBtn)cgClearBtn.addEventListener('click',()=>{
+    const saved=cgLog();
+    cgState={};localStorage.setItem(CGK,'{}');cgFill();q('#cgCase').dispatchEvent(new Event('input'));clearTimeout(cgLogT);cgLogT=0;
+    cgClearBtn.textContent=saved?'Saved & Cleared':'Cleared';setTimeout(()=>{cgClearBtn.textContent='Clear'},1200)});
   const cgHistEl=q('#cgHist'),cgHistMx=q('#cgHistMx');
   const drawCgHist=()=>{if(!cgHistEl)return;const h=cgHistLoad();
     cgHistEl.innerHTML=h.length?h.map((x,i)=>{const f=x.f||{};
-      return'<div style="display:flex;align-items:center;gap:8px;margin-top:6px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--surface-2)"><div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:700">'+escg(f.cgRef||'(no ref)')+'</div><div style="font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+escg([f.cgRep,f.cgPhone,f.cgCov].filter(Boolean).join(' · ')||'—')+'</div></div><span style="font-size:10px;color:var(--muted);flex:none">'+new Date(x.d).toLocaleDateString()+'</span><button class="wf-tool" data-cgr="'+i+'" style="margin:0;padding:3px 9px;font-size:10px;flex:none">Restore</button><button data-cgd="'+i+'" aria-label="Delete log" style="flex:none;border:0;background:none;color:var(--muted);cursor:pointer;font-size:12px;line-height:1">✕</button></div>'}).join('')
+      return'<div style="display:flex;align-items:center;gap:8px;margin-top:6px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--surface-2)"><div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:700">'+escg(f.cgRef||'(no ref)')+'</div><div style="font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+escg([f.cgCase,f.cgRep,f.cgPhone,f.cgCov].filter(Boolean).join(' · ')||'—')+'</div></div><span style="font-size:10px;color:var(--muted);flex:none">'+new Date(x.d).toLocaleDateString()+'</span><button class="wf-tool" data-cgr="'+i+'" style="margin:0;padding:3px 9px;font-size:10px;flex:none">Restore</button><button data-cgd="'+i+'" aria-label="Delete log" style="flex:none;border:0;background:none;color:var(--muted);cursor:pointer;font-size:12px;line-height:1">✕</button></div>'}).join('')
       :'<p class="card-sub" style="margin-top:8px">No saved call logs yet.</p>'};
   if(cgHistMx&&cgHistEl){
     q('#cgHistBtn').addEventListener('click',()=>{drawCgHist();cgHistMx.hidden=false});
@@ -3603,10 +3783,72 @@ function renderProcess(){
     cgHistEl.addEventListener('click',e=>{
       const rs=e.target.closest('[data-cgr]');
       if(rs){const h=cgHistLoad(),x=h[+rs.dataset.cgr];
-        if(x){cgState=Object.assign({},x.f||{});cgSave();cgFill();cgHistMx.hidden=true}
+        if(x){cgState=Object.assign({},x.f||{});cgSave();cgFill();cgPushAll();if(cgState.cgCase)q('#cgCase').dispatchEvent(new Event('input'));cgHistMx.hidden=true}
         return}
       const dl=e.target.closest('[data-cgd]');
       if(dl){const h=cgHistLoad();h.splice(+dl.dataset.cgd,1);localStorage.setItem(CGHK,JSON.stringify(h));drawCgHist()}})}
+  /* ---------- eCOB Concepts 1–11: keynotes & carrier phone scripts (pop-up per concept) ---------- */
+  const CC=[
+    {t:'COB Verification',k:['Confirm major medical status and whether the policy permits COB.','Determine NAIC-based versus special plan provisions.','If COB is disallowed, the source guide says not to create LL and to document the reason.','If COB is allowed, create LL and determine primacy under the applicable provision; record accurate PC notes.'],
+      q:['Is this a major medical policy?','Does this policy allow coordination with another health insurance plan?','Does it follow NAIC COB rules?','Are there special provisions, limitations, or exclusions?','If the member is dependent under our plan and subscriber under yours, would yours be primary?','Which provision supports that determination?'],
+      r:'Do not infer primacy merely from COB eligibility.'},
+    {t:'State Laws and Court Orders',k:['State-specific COB rules may affect the result.','The source contains a state-law chart and reference KLCO0335267, with the reminder that court orders supersede state law; do not treat this as universal without legal verification.'],
+      q:['In which state was the policy issued?','Is the plan fully insured or self-funded?','Does the policy apply state-specific COB rules?','Are there provisions for children covered under both parents?','How does the policy address court-ordered coverage?','Which written provision supports the determination?'],
+      r:'Review any relevant court order and applicable law before applying a dependent-child rule.'},
+    {t:'Student Health Insurance',k:['Student plans may be comprehensive or limited benefit.','Do not automatically exclude student coverage from COB.','Review benefit design and COB provisions.','Guide references: KLCO0332072 and KLCO0307186.'],
+      q:['Is this student health insurance?','Is it comprehensive major medical coverage?','Is coverage limited to specific services?','Does it cover care outside the school?','Does it coordinate with other health insurance?','Does it follow NAIC rules?','Are there special provisions for students on parents’ plans?','What are the coverage dates?'],
+      r:'Verify plan classification before LL action.'},
+    {t:'Limited Benefit and Indemnity Plans',k:['Comprehensive indemnity paying provider: load LL using NAIC ruling.','Comprehensive indemnity paying member: do not load LL.','Limited benefit paying provider: load LL as secondary.','Limited benefit paying member: do not load LL.','Put verification in LL comments for loaded records and FUSE notes for excluded policies.'],
+      q:['Is the policy comprehensive indemnity or limited benefit?','Does it provide comprehensive medical coverage?','Are benefits paid directly to providers?','Or are benefits paid to the member?','Does it pay fixed cash benefits or actual expenses?','Does it coordinate with other insurance?','Are COB limitations or exclusions applicable?'],
+      r:'These are source-guide operational instructions; verify policy terms before processing.'},
+    {t:'Labor Funds and Trusts',k:['Verify eligibility with the labor fund administrator when needed.','Confirm active, retired, or COBRA status and original effective date.','Oxford and Labor Fund workflow may require contacting one or both administrators.'],
+      q:['Can you verify eligibility dates?','What is the original effective date?','Has coverage been continuous?','Were there interruptions?','Was the member actively employed during the overlap?','Was coverage active, retiree, or COBRA?','Does the fund follow NAIC COB rules?','Are there special fund COB provisions?'],
+      r:'Identify the authoritative administrator for each fact.'},
+    {t:'Dummy IDs and Carrier Identification',k:['Some UHC-related plans may have dummy identifiers in CAQH; guide mentions 22, 23, and 11 prefixes.','Actual administrator may be UMR, Sierra, All Savers, or another entity.','If ID search fails, search by member demographics; obtain actual ID, group and administrator details.'],
+      q:['Can you search by first name, last name, and DOB?','What is the actual policy/member ID?','Who is the carrier or administrator?','Is it UMR, All Savers, Sierra, or another administrator?','What are the eligibility dates?','What is the group name?','What is the group number?','What is the correct department phone number?'],
+      r:'Collect transfer details before being transferred.'},
+    {t:'Continuous Coverage and Breaks',k:['Original effective date can matter for primacy.','Check gaps, cancellations, reinstatements and changes of group or policy.','Current effective date may not be original continuous date.'],
+      q:['What is the original effective date?','Has coverage been continuous?','Were there lapses or breaks?','What are exact termination and reinstatement dates?','Was the member covered under the same plan before the current date?','Did coverage restart under a new policy or group?','Was coverage active during the overlap dates?'],
+      r:'Document both original continuous date and current coverage period.'},
+    {t:'Employment Status: Active, Retired, COBRA',k:['Status may affect COB primacy, depending on applicable rules.','Verify status during the overlap, not only today.','Relevant categories include active employee, retiree, and COBRA beneficiary.'],
+      q:['Was the subscriber actively employed during the specified period?','Was coverage through active employment?','Was the subscriber retired?','Was the coverage through COBRA?','When did status change?','Was the member an employee, dependent, or retiree dependent?','Are there special COB provisions for this status?'],
+      r:'Do not apply active-versus-retired priority without checking the full rule and plan circumstances.'},
+    {t:'Last Covered Day and Termination Date',k:['Confirm whether a system termination date is the last insured day or the first uninsured day.','This difference may change the overlap determination.'],
+      q:['What is the exact termination date?','Is that the last day of active coverage?','Or is it the first day without coverage?','Would a service on January 1, 2024 fall within coverage?','Was coverage active through December 31, 2023?','Were there retroactive termination changes?'],
+      r:'Record the confirmed last covered day.'},
+    {t:'Pharmacy Benefits and PBM',k:['Medical and pharmacy benefits may be administered separately.','Pharmacy may be carved out to another carrier.','Verify PBM and RX BIN; guide instructs defaulting to FUSE if RX BIN unavailable.'],
+      q:['Does the member have prescription drug benefits?','Are they included in the medical plan?','If not, are they carved out?','Who is the PBM?','Who is the RX carrier?','What is the RX BIN?','Can you confirm RX PCN and group number?','What are pharmacy coverage dates?'],
+      r:'Ask for the PBM department if medical representative cannot verify RX details.'},
+    {t:'HSA, HRA, and FSA Verification',k:['HSA, HRA, and FSA accounts are not equivalent to comprehensive medical insurance.','Identify the underlying medical plan, if any.','Verify product type before classifying an arrangement as other health insurance.'],
+      q:['Is this a full medical insurance plan?','What is the product or plan type?','Is it associated with an HSA?','Is it an HRA?','Is it an FSA?','Is there an underlying major medical policy?','Who is that carrier?','Does the underlying medical policy permit COB?'],
+      r:'Verify the actual medical policy, not just the account.'}];
+  /* ---------- State Plans table: click a state → State Law + Primacy from State COB Guidelines — Individual Plans ---------- */
+  const stPlans=q('#stPlans'),stPlanMx=q('#stPlanMx'),stPlanBody=q('#stPlanBody');
+  if(stPlans&&stPlanMx&&stPlanBody){
+    stPlans.querySelectorAll('tbody td').forEach(td=>{td.setAttribute('role','button');td.tabIndex=0;td.title='View State COB guideline';td.style.cursor='pointer'});
+    const stBox=(h,t)=>'<p style="margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--brand)">'+h+'</p><div style="margin:0 0 14px;padding:10px 12px;border:1px solid var(--border);border-left:4px solid var(--purple);border-radius:8px;background:var(--surface-2);font-size:12.5px;line-height:1.55">'+t+'</div>';
+    const stOpen=st=>{const r=((typeof ECOB!=='undefined'&&ECOB.STATE_ROWS)||[]).find(x=>(x.st||'').toUpperCase()===st);
+      q('#stPlanTitle').textContent=r?st+' — '+r.name:st;
+      stPlanBody.innerHTML=r?stBox('State Law',escg(r.desc||'—'))+stBox('Primacy',escg(r.pri||'—')):'<p class="card-sub" style="margin:0">No State COB Guidelines entry found for <b>'+escg(st)+'</b>.</p>';
+      stPlanMx.hidden=false};
+    const stPick=e=>{const td=e.target.closest('tbody td');if(td&&stPlans.contains(td))stOpen(td.textContent.trim().toUpperCase())};
+    stPlans.addEventListener('click',stPick);
+    stPlans.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();stPick(e)}});
+    q('#stPlanMxX').addEventListener('click',()=>{stPlanMx.hidden=true});
+    stPlanMx.addEventListener('click',e=>{if(e.target===stPlanMx)stPlanMx.hidden=true})}
+  const ccBtns=q('#ccBtns'),ccMx=q('#ccMx'),ccBody=q('#ccBody');
+  if(ccBtns&&ccMx&&ccBody){
+    ccBtns.innerHTML=CC.map((c,i)=>'<button class="wf-tool" type="button" data-cc="'+i+'" style="margin:0;width:100%;justify-content:flex-start;text-align:left;padding:7px 10px;font-size:11.5px"><span style="flex:none;width:20px;height:20px;border-radius:6px;background:var(--purple);color:#fff;display:grid;place-items:center;font-size:10.5px;font-weight:800">'+(i+1)+'</span><span style="min-width:0">'+escg(c.t)+'</span></button>').join('');
+    const ccHd=t=>'<p style="margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--brand)">'+t+'</p>';
+    const ccOpen=i=>{const c=CC[i];if(!c)return;
+      q('#ccTitle').textContent=(i+1)+'. '+c.t;
+      ccBody.innerHTML=ccHd('Keynotes')+'<ul style="margin:0 0 14px;padding-left:20px;font-size:12.5px;line-height:1.7">'+c.k.map(x=>'<li>'+escg(x)+'</li>').join('')+'</ul>'+
+        ccHd('Phone Script | Questions to ask')+'<ol style="margin:0 0 14px;padding-left:22px;font-size:12.5px;line-height:1.7">'+c.q.map(x=>'<li>'+escg(x)+'</li>').join('')+'</ol>'+
+        '<div style="padding:10px 12px;border:1px solid var(--border);border-left:4px solid var(--warn);border-radius:8px;background:var(--surface-2);font-size:12.5px"><b>Decision / Reminder:</b> '+escg(c.r)+'</div>';
+      ccMx.hidden=false};
+    ccBtns.addEventListener('click',e=>{const b=e.target.closest('[data-cc]');if(b)ccOpen(+b.dataset.cc)});
+    q('#ccMxX').addEventListener('click',()=>{ccMx.hidden=true});
+    ccMx.addEventListener('click',e=>{if(e.target===ccMx)ccMx.hidden=true})}
   /* ---------- interactive workflow: static map + YES/NO stepper ---------- */
   const WF_STEPS={
     start:{t:'START',d:'Begin here — the eCOB case workflow, from case assignment through closure.'},
@@ -3816,7 +4058,7 @@ function renderProcess(){
                  [nm('#ovOther1Name','Other Insurance 1'),ovParse('#ovOtherEff'),ovParse('#ovOtherEnd')],
                  [nm('#ovOther2Name','Other Insurance 2'),ovParse('#ovOther2Eff'),ovParse('#ovOther2End')],
                  [nm('#ovOther3Name','Other Insurance 3'),ovParse('#ovOther3Eff'),ovParse('#ovOther3End')],
-                 [nm('#ovOther4Name','Other Insurance 4'),ovParse('#ovOther4Eff'),ovParse('#ovOther4End')]].filter(r=>r[1]);
+                 [nm('#ovOther4Name','Other Insurance 4'),ovParse('#ovOther4Eff'),ovParse('#ovOther4End')]].filter((r,i)=>{const pl=q('#ovP'+i);return r[1]&&!(pl&&pl.hidden)});
     res.className='ov-result show';res2.className='ov-result';
     if(spans.length<2){res.textContent='Enter at least two effective dates — Anthem plus one or two other insurances.';res.classList.add('no');return}
     const bad=spans.find(r=>r[2]&&r[2]<r[1]);
@@ -3844,95 +4086,135 @@ function renderProcess(){
     viz.hidden=false;
   };
   q('#ovCalc').addEventListener('click',ovCalc);
+  /* auto-calculate once at least two visible plans have an Effective Date (or keep results fresh if already shown) */
+  const OV_EFF=['#ovAnthemEff','#ovOtherEff','#ovOther2Eff','#ovOther3Eff','#ovOther4Eff'];
+  const ovAuto=()=>{const n=OV_EFF.filter((s,i)=>{const pl=q('#ovP'+i);return q(s).value&&!(pl&&pl.hidden)}).length;
+    if(n>=2||q('#ovResult').classList.contains('show'))ovCalc()};
   q('#ovReset').addEventListener('click',()=>{
     ['#ovAnthemEff','#ovAnthemEnd','#ovOtherEff','#ovOtherEnd','#ovOther2Eff','#ovOther2End','#ovOther3Eff','#ovOther3End','#ovOther4Eff','#ovOther4End'].forEach(sel=>{q(sel).value=''});
     q('#ovOther1Name').value='Other Insurance 1';q('#ovOther2Name').value='Other Insurance 2';q('#ovOther3Name').value='Other Insurance 3';q('#ovOther4Name').value='Other Insurance 4';
     q('#ovLookback').value='24';q('#ovResult').className='ov-result';q('#ovResult').textContent='';q('#ovResult2').className='ov-result';q('#ovViz').hidden=true});
   q('#ovLookback').addEventListener('change',()=>{if(q('#ovResult').classList.contains('show'))ovCalc()});
   ['#ovAnthemEff','#ovAnthemEnd','#ovOtherEff','#ovOtherEnd','#ovOther2Eff','#ovOther2End','#ovOther3Eff','#ovOther3End','#ovOther4Eff','#ovOther4End','#ovOther1Name','#ovOther2Name','#ovOther3Name','#ovOther4Name'].forEach(sel=>{
-    q(sel).addEventListener('change',()=>{if(q('#ovResult').classList.contains('show'))ovCalc()})});
+    q(sel).addEventListener('change',ovAuto)});
   /* ---------- case draft side panel (auto-saves to localStorage) ---------- */
-  const dfTab=q('#dfTab'),dfPanel=q('#dfPanel'),dfBody=q('#dfBody'),DFK=KEY+'.draft';
+  const dfPanel=q('#dfPanel'),dfBody=q('#dfBody'),DFK=KEY+'.draft';
   if(dfPanel&&dfBody){
     const DFDEFS=[
       {h:'FUSE Policy Details',id:'fuse'},
-      ['fuseIns','FUSE Insurance','Anthem BCBS'],['fuseCase','FUSE Case ID','OHI-24281238'],
-      ['fuseMid','Member ID in QQ','CXE410W15358'],['fuseMem','Member in QQ','VINH LE','w'],
-      ['fuseEff','Curr Eff','01/01/2024 - 02/28/2026','w'],['fuseRole','Sub/Dep','sel',['','Subscriber','Dependent']],
-      {sub:'fuseRole',fs:[['fuseSubN','Subscriber Name'],['fuseSubD','Subscriber Date of Birth']]},
-      ['fuseEmp','Employed (Y/N)','yn'],
+      ['fuseCase','FUSE Case ID','OHI-24281238'],
+      ['fuseMid','Anthem FUSE Member ID','CXE410W15358'],['fuseMem','Anthem FUSE Member Name','VINH LE','w'],
+      ['fuseEffS','Effective Date','MM/DD/YYYY','dt'],['fuseEffE','End Date','MM/DD/YYYY (blank = CURR)','dt'],['fuseRole','Sub/Dep','sel',['Subscriber','Dependent']],
+      ['fuseSubN','Subscriber Name',''],['fuseSubD','FUSE Member Date of Birth','MM/DD/YYYY','dt'],
+      ['fuseEmp','Employed (Y/N)','YN'],
       {emp:'fuseEmp',fs:[['fuseCob','COBRA'],['fuseRet','Retired']]},
-      ['fuseAso','ASO (Y/N)','yn'],
-      ['fuseHsa','HSA (Y/N)','yn'],['fuseFund','Funding Type','H-ASC'],
-      ['fuseCase2','Case ID','L03955 (No RxBin Needed)','w'],
       ['fuseGrp','Group Number','W29723'],['fuseGrpN','Group Name',''],
+      ['fuseAso','ASO (Y/N)','YN'],
+      ['fuseFund','Funding Type','Select or type, e.g. H'],['fuseCase2','Case ID','L03955 (No RxBin Needed)','w'],
+      ['fuseHsa','HSA (Y/N)','YN'],
       ['fuseState','Policy State','OH'],
-      ['fuseRxv','RxVendor','ESI'],['fuseRx','RxBin','003858'],
-      ['fuseCode','Insurance Code','A62825'],
+      ['fuseRxv','RxVendor','ESI'],['fuseRx','RxBin',''],
       {h:'Anthem 2 Policy Details',id:'a2'},
-      ['a2Ins','FUSE Insurance','Anthem BCBS'],['a2Mid','Member ID in QQ',''],
-      ['a2Mem','Member Name','','w'],['a2Eff','Curr Eff','','w'],
-      ['a2Role','Sub/Dep','sel',['','Subscriber','Dependent']],
-      {sub:'a2Role',fs:[['a2SubN','Subscriber Name'],['a2SubD','Subscriber Date of Birth']]},
-      ['a2Emp','Employed (Y/N)','yn'],
+      ['a2Ins','Insurance Name','Anthem BCBS'],['a2Code','Insurance Code',''],
+      ['a2Mid','OI Member ID',''],
+      ['a2Mem','OI Member Name','','w'],['a2EffS','Effective Date','MM/DD/YYYY','dt'],['a2EffE','End Date','MM/DD/YYYY (blank = CURR)','dt'],
+      ['a2Role','Sub/Dep','sel',['Subscriber','Dependent']],
+      {sub:'a2Role',on:'Dependent',fs:[['a2SubN','Subscriber Name'],['a2SubD','Subscriber Date of Birth']]},
+      ['a2Grp','Group ID',''],
+      ['a2Emp','Employed (Y/N)','YN'],
       {emp:'a2Emp',fs:[['a2Cob','COBRA'],['a2Ret','Retired']]},
-      ['a2Aso','ASO (Y/N)','yn'],['a2Hsa','HSA (Y/N)','yn'],
-      ['a2Fund','Funding Type',''],['a2Case','Case ID','L03955 (No RxBin Needed)'],
-      ['a2Grp','Group Number',''],['a2GrpN','Group Name',''],
+      ['a2GrpN','Group Name',''],
+      ['a2Aso','ASO (Y/N)','YN'],
+      ['a2Fund','Funding Type','Select or type, e.g. H'],['a2Case','Case ID','L03955 (No RxBin Needed)'],
+      ['a2Hsa','HSA (Y/N)','yn'],
       ['a2State','Policy State',''],['a2Rxv','RxVendor',''],
-      ['a2Rx','RxBin',''],['a2Code','Insurance Code',''],
+      ['a2Rx','RxBin',''],
       {h:'OI 1 Policy Details',id:'oi1'},
-      ['oiIns','Other Insurance','BCBS NE','w'],['oiMid','Member ID','NBK100635104'],
-      ['oiEff','Curr Eff','01/01/2026 - 05/31/2026','w'],['oiRole','Sub/Dep','sel',['','Subscriber','Dependent']],
-      {sub:'oiRole',fs:[['oiSubN','Subscriber Name'],['oiSubD','Subscriber Date of Birth']]},
-      ['oiEmp','Employed (Y/N)','yn'],
+      ['oiIns','Insurance Name','BCBS NE','w'],['oiCode','Insurance Code',''],
+      ['oiMid','OI Policy ID','NBK100635104'],
+      ['oiEffS','Effective Date','MM/DD/YYYY','dt'],['oiEffE','End Date','MM/DD/YYYY (blank = CURR)','dt'],['oiRole','Sub/Dep','sel',['Subscriber','Dependent']],
+      {sub:'oiRole',on:'Dependent',fs:[['oiSubN','Subscriber Name'],['oiSubD','Subscriber Date of Birth']]},
+      ['oiGid','Group ID',''],
+      ['oiEmp','Employed (Y/N)','YN'],
       {emp:'oiEmp',fs:[['oiCob','COBRA'],['oiRet','Retired']]},
-      ['oiAso','ASO (Y/N)','yn'],
+      ['oiAso','ASO (Y/N)','YN'],
+      ['oiFund','Funding Type','2 - Fully Insured'],
       ['oiHsa','HSA (Y/N)','yn'],
-      ['oiFund','Funding Type','2 - Fully Insured'],['oiRxv','RxVendor',''],
-      ['oiRx','RxBin',''],['oiCode','Insurance Code',''],
+      ['oiRxv','RxVendor',''],['oiRx','RxBin',''],
       {h:'OI 2 Policy Details',id:'oi2'},
-      ['oi2Ins','Other Insurance','BCBS NE','w'],['oi2Mid','Member ID','NBK100635104'],
-      ['oi2Eff','Curr Eff','01/01/2026 - 05/31/2026','w'],['oi2Role','Sub/Dep','sel',['','Subscriber','Dependent']],
-      {sub:'oi2Role',fs:[['oi2SubN','Subscriber Name'],['oi2SubD','Subscriber Date of Birth']]},
-      ['oi2Emp','Employed (Y/N)','yn'],
+      ['oi2Ins','Insurance Name','BCBS NE','w'],['oi2Code','Insurance Code',''],
+      ['oi2Mid','OI Policy ID','NBK100635104'],
+      ['oi2EffS','Effective Date','MM/DD/YYYY','dt'],['oi2EffE','End Date','MM/DD/YYYY (blank = CURR)','dt'],['oi2Role','Sub/Dep','sel',['Subscriber','Dependent']],
+      {sub:'oi2Role',on:'Dependent',fs:[['oi2SubN','Subscriber Name'],['oi2SubD','Subscriber Date of Birth']]},
+      ['oi2Gid','Group ID',''],
+      ['oi2Emp','Employed (Y/N)','YN'],
       {emp:'oi2Emp',fs:[['oi2Cob','COBRA'],['oi2Ret','Retired']]},
-      ['oi2Aso','ASO (Y/N)','yn'],
+      ['oi2Aso','ASO (Y/N)','YN'],
+      ['oi2Fund','Funding Type','2 - Fully Insured'],
       ['oi2Hsa','HSA (Y/N)','yn'],
-      ['oi2Fund','Funding Type','2 - Fully Insured'],['oi2Rxv','RxVendor',''],
-      ['oi2Rx','RxBin',''],['oi2Code','Insurance Code',''],
+      ['oi2Rxv','RxVendor',''],['oi2Rx','RxBin',''],
       {h:'OI 3 Policy Details',id:'oi3'},
-      ['oi3Ins','Other Insurance','BCBS NE','w'],['oi3Mid','Member ID','NBK100635104'],
-      ['oi3Eff','Curr Eff','01/01/2026 - 05/31/2026','w'],['oi3Role','Sub/Dep','sel',['','Subscriber','Dependent']],
-      {sub:'oi3Role',fs:[['oi3SubN','Subscriber Name'],['oi3SubD','Subscriber Date of Birth']]},
-      ['oi3Emp','Employed (Y/N)','yn'],
+      ['oi3Ins','Insurance Name','BCBS NE','w'],['oi3Code','Insurance Code',''],
+      ['oi3Mid','OI Policy ID','NBK100635104'],
+      ['oi3EffS','Effective Date','MM/DD/YYYY','dt'],['oi3EffE','End Date','MM/DD/YYYY (blank = CURR)','dt'],['oi3Role','Sub/Dep','sel',['Subscriber','Dependent']],
+      {sub:'oi3Role',on:'Dependent',fs:[['oi3SubN','Subscriber Name'],['oi3SubD','Subscriber Date of Birth']]},
+      ['oi3Gid','Group ID',''],
+      ['oi3Emp','Employed (Y/N)','YN'],
       {emp:'oi3Emp',fs:[['oi3Cob','COBRA'],['oi3Ret','Retired']]},
-      ['oi3Aso','ASO (Y/N)','yn'],
+      ['oi3Aso','ASO (Y/N)','YN'],
+      ['oi3Fund','Funding Type','2 - Fully Insured'],
       ['oi3Hsa','HSA (Y/N)','yn'],
-      ['oi3Fund','Funding Type','2 - Fully Insured'],['oi3Rxv','RxVendor',''],
-      ['oi3Rx','RxBin',''],['oi3Code','Insurance Code',''],
+      ['oi3Rxv','RxVendor',''],['oi3Rx','RxBin',''],
       {sep:1},
-      ['ovWin','Overlap','01/01/2026 - 02/28/2026 (Within 24 Months)','w'],['ruling','Ruling','BCBS NE P, Anthem S per DND','w'],
+      ['ovWinS','Overlap Start Date','MM/DD/YYYY','dt'],['ovWinE','Overlap End Date','MM/DD/YYYY','dt'],['ruling','Ruling','BCBS NE P, Anthem S per DND','w'],
       ['rc','RC','S'],
       ['llNote','LL Notes','CAQH | OHI-24281238 | SUB LE, VINH | DOB 02152000 | EFF 01012024 - 02282026 | BCBS NE P, ANTHEM S PER DND | AL98734 | 12172026','ta']
     ];
-    const DF_DEF={cols:['fuse'],fuseIns:'Anthem',a2Ins:'Anthem',oiIns:'Anthem',oi2Ins:'Anthem',oi3Ins:'Anthem',fuseCode:'A62825',a2Code:'A62825'};
+    const DF_DEF={cols:['fuse'],fuseRole:'Dependent',fuseHsa:'N',fuseEmp:'N',fuseAso:'N',a2Emp:'N',a2Aso:'N',oiEmp:'N',oi2Emp:'N',oi3Emp:'N',oiAso:'N',oi2Aso:'N',oi3Aso:'N',a2Role:'Subscriber',oiRole:'Subscriber',oi2Role:'Subscriber',oi3Role:'Subscriber',a2Ins:'Anthem',oiIns:'Anthem',oi2Ins:'Anthem',oi3Ins:'Anthem',a2Code:'A62825'};
     const DF_SECS={fuse:'FUSE Policy Details',a2:'Anthem 2 Policy Details',oi1:'OI 1 Policy Details',oi2:'OI 2 Policy Details',oi3:'OI 3 Policy Details'};
+    /* MM/DD/YYYY auto-format: digits get slashes inserted; typed "/" after a 1-digit month/day pads it (1/5 → 01/05) */
+    const dfDate=v=>{const raw=v.replace(/[^\d/]/g,''),parts=raw.split('/');
+      let d=parts.length>1?parts.map((p,i)=>i<parts.length-1&&i<2&&p?p.padStart(2,'0').slice(-2):p).join(''):raw;
+      d=d.replace(/\D/g,'').slice(0,8);
+      let out=d.length>4?d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4):d.length>2?d.slice(0,2)+'/'+d.slice(2):d;
+      if(raw.endsWith('/')&&(d.length===2||d.length===4))out+='/';return out};
+    /* migrate old single "Curr Eff" (MM/DD/YYYY - MM/DD/YYYY) into Effective Date / End Date */
+    const dfMigrate=s=>{['fuse','a2','oi','oi2','oi3'].forEach(p=>{const o=(s[p+'Eff']||'').trim();
+      if(o&&!s[p+'EffS']&&!s[p+'EffE']){const [a,b]=o.split(/\s+-\s+|\s*–\s*/);s[p+'EffS']=(a||'').trim();s[p+'EffE']=(b||'').trim()}
+      delete s[p+'Eff']});
+      /* old single Findings "Overlap" → Overlap Start / End Date (first two MM/DD/YYYY dates found) */
+      const ow=(s.ovWin||'').trim();
+      if(ow&&!s.ovWinS&&!s.ovWinE){const ds=ow.match(/\d{1,2}\/\d{1,2}\/\d{4}/g)||[];s.ovWinS=ds[0]?dfDate(ds[0].replace(/^(\d)\//,'0$1/').replace(/\/(\d)\//,'/0$1/')):'';s.ovWinE=ds[1]?dfDate(ds[1].replace(/^(\d)\//,'0$1/').replace(/\/(\d)\//,'/0$1/')):''}
+      delete s.ovWin;return s};
     let dfState={};try{dfState=Object.assign({},DF_DEF,JSON.parse(localStorage.getItem(DFK)||'{}'))}catch(e){dfState=Object.assign({},DF_DEF)}
+    dfMigrate(dfState);
     const DFHK=KEY+'.draftHist';
     const dfHistLoad=()=>{let h=[];try{h=JSON.parse(localStorage.getItem(DFHK)||'[]')}catch(e){h=[]}
       const now=Date.now(),k=h.filter(x=>now-x.d<3*864e5);
       if(k.length!==h.length)localStorage.setItem(DFHK,JSON.stringify(k));
       return k};
-    /* determinator rules: fuse ASO=Y hides fuse Funding + OI ASO/Funding; fuse HSA=N hides other HSA */
+    /* determinator rules: fuse Employed=Y shows Group Number/Name; fuse ASO=Y shows Funding Type/Case ID and hides OI ASO/Funding; fuse HSA=N hides other HSA */
+    let dfPbmRef=()=>null; /* set to dfPbmStatus once defined below */
     const dfHidden=k=>{
-      if(dfState.fuseAso==='Y'&&(k==='fuseFund'||/^(oi|oi2|oi3)(Aso|Fund)$/.test(k)))return true;
+      /* PBM & RxBin NOT required → hide OI 1–3 RxBin, RxVendor, Funding Type, ASO */
+      if(/^(oi|oi2|oi3)(Rx|Rxv|Fund|Aso)$/.test(k)){const s=dfPbmRef();if(s&&!s.pending&&!s.need)return true}
+      /* FUSE RxBin: hidden by default, shown only when the Anthem 2 note says PBM & RxBin REQUIRED */
+      if(k==='fuseRx'){const s=(dfState.cols||[]).includes('a2')?dfPbmRef('a2'):null;if(!(s&&!s.pending&&s.need))return true}
+      /* Anthem 2 RxBin: hidden by default, shown only when the FUSE note says PBM & RxBin REQUIRED */
+      if(k==='a2Rx'){const s=dfPbmRef('fuse');if(!(s&&!s.pending&&s.need))return true}
+      if(dfState.fuseEmp!=='Y'&&(k==='fuseGrp'||k==='fuseGrpN'))return true;
+      if(dfState.a2Emp!=='Y'&&k==='a2GrpN')return true;
+      if(dfState.a2Aso!=='Y'&&(k==='a2Fund'||k==='a2Case'))return true;
+      /* OI 1–3: own ASO = N hides own Funding Type */
+      {const m=k.match(/^(oi|oi2|oi3)Fund$/);if(m&&dfState[m[1]+'Aso']!=='Y')return true}
+      if(dfState.fuseAso!=='Y'&&(k==='fuseFund'||k==='fuseCase2'))return true;
+      if(dfState.fuseAso==='Y'&&/^(oi|oi2|oi3)(Aso|Fund)$/.test(k))return true;
       if(dfState.fuseHsa==='N'&&/^(a2|oi|oi2|oi3)Hsa$/.test(k))return true;
       return false};
     const dfRuleSync=()=>dfBody.querySelectorAll('[data-rh]').forEach(el=>{
       el.style.display=dfHidden(el.dataset.rh)?'none':''});
     const dfSubSync=()=>{dfBody.querySelectorAll('[data-subfor]').forEach(sw=>{
-      sw.style.display=(dfState[sw.dataset.subfor]==='Subscriber')?'flex':'none'});
+      sw.style.display=(dfState[sw.dataset.subfor]===sw.dataset.subon)?'flex':'none'});
       dfBody.querySelectorAll('[data-empfor]').forEach(ew=>{
       ew.style.display=(dfState[ew.dataset.empfor]==='Y')?'flex':'none'});
       dfRuleSync()};
@@ -3943,15 +4225,23 @@ function renderProcess(){
       const h=dfHistLoad().filter(x=>(((x.f&&x.f.fuseCase)||'').trim().toUpperCase())!==key);
       h.unshift({f:dfState,d:Date.now()});
       localStorage.setItem(DFHK,JSON.stringify(h.slice(0,30)))};
-    const fld=(k,l,ph,extra)=>'<div class="df-f'+(extra||'')+'" data-rh="'+k+'"><label>'+l+'</label><input data-df="'+k+'" type="text" placeholder="'+escg(ph||'')+'" value="'+escg(dfState[k]||'')+'"></div>';
+    /* pick-or-type suggestion lists — FUSE Funding Type: ASO/ASC indicators from "Funding Types & ASO Participating" */
+    const DF_LISTS={fuseFund:[['E','ULH ASO'],['G','ASO/ITS'],['H','ASC'],['I','MEWA (WGS) — ASO B MEWA'],['K','JAA WELLPOINT — JAA (ASO)'],['P','ULH CSL INDVSS - Unicare'],['Q','ULH CSL AGG - Unicare'],['R','ULH CSL INDV/AG - Unicare'],['S','ULH ASO - Unicare'],['T','ULH ASP INDV - Unicare'],['U','ULH ASP AGG - Unicare'],['V','ULH ASP INDV/AG - Unicare'],['W','BALANCED FUNDG'],['Y','MDO COST PLUS'],['9','ASO']]};
+    DF_LISTS.a2Fund=DF_LISTS.fuseFund;
+    const dfLists=()=>Object.keys(DF_LISTS).map(k=>'<datalist id="dl-'+k+'">'+DF_LISTS[k].map(o=>'<option value="'+escg(o[0])+'" label="'+escg(o[1])+'">').join('')+'</datalist>').join('');
+    const fld=(k,l,ph,extra)=>'<div class="df-f'+(extra||'')+'" data-rh="'+k+'"><label>'+l+'</label><input data-df="'+k+'" type="text"'+(DF_LISTS[k]?' list="dl-'+k+'" autocomplete="off"':'')+' placeholder="'+escg(ph||'')+'" value="'+escg(dfState[k]||'')+'"></div>';
     const renderField=d=>{
-      if(d.sub)return'<div data-subfor="'+d.sub+'" style="display:none;flex-direction:column;gap:8px">'+d.fs.map(f=>fld(f[0],f[1])).join('')+'</div>';
+      if(d.sub)return'<div data-subfor="'+d.sub+'" data-subon="'+(d.on||'Subscriber')+'" style="display:none;flex-direction:column;gap:8px">'+d.fs.map(f=>fld(f[0],f[1])).join('')+'</div>';
       if(d.emp)return'<div data-empfor="'+d.emp+'" style="display:none;flex-direction:column;gap:8px">'+d.fs.map(f=>{const v=dfState[f[0]]||'N';
         return'<div class="df-f" data-rh="'+f[0]+'"><label>'+f[1]+'</label><select data-df="'+f[0]+'"><option value="N"'+(v==='N'?' selected':'')+'>No</option><option value="Y"'+(v==='Y'?' selected':'')+'>Yes</option></select></div>'}).join('')+'</div>';
-      const k=d[0],lbl=d[1],v=dfState[k]||'';
-      if(d[2]==='yn'||(d[2]==='sel')){const opts=d[2]==='yn'?['','Y','N']:d[3];
+      const k=d[0],lbl=d[1];
+      const opts=d[2]==='yn'?['','Y','N']:d[2]==='YN'?['Y','N']:d[2]==='sel'?d[3]:null;
+      if(opts&&d[2]!=='yn'&&!opts.includes(dfState[k]||''))dfState[k]=DF_DEF[k]||opts[opts.length-1];
+      const v=dfState[k]||'';
+      if(opts){
         return'<div class="df-f" data-rh="'+k+'"><label>'+lbl+'</label><select data-df="'+k+'">'+opts.map(o=>'<option value="'+o+'"'+(o===v?' selected':'')+'>'+(o||'—')+'</option>').join('')+'</select></div>'}
       if(d[3]==='ta')return'<div class="df-f wide"><label>'+lbl+'</label><textarea data-df="'+k+'" placeholder="'+escg(d[2])+'" spellcheck="false">'+escg(v)+'</textarea></div>';
+      if(d[3]==='dt')return fld(k,lbl,d[2]).replace('<input ','<input data-dt="1" maxlength="10" inputmode="numeric" ');
       return fld(k,lbl,d[2],d[3]==='w'?' wide':'')};
     const drawDf=()=>{
       const vis=new Set(dfState.cols||['fuse']);
@@ -3961,14 +4251,74 @@ function renderProcess(){
         else if(d.sep){inFoot=true;sec=null}
         else if(inFoot)foot.push(d);
         else if(sec&&vis.has(sec.id))cols[cols.length-1].it.push(d)});
+      /* FUSE header fields shown in their own strip above the policy columns (still part of the FUSE form for saving/copy) */
+      const DF_TOP=['fuseCase','fuseMid','fuseMem','fuseSubD'];
+      const top=DF_TOP.map(k=>DFDEFS.find(d=>Array.isArray(d)&&d[0]===k)).filter(Boolean);
+      if(cols[0])cols[0].it=cols[0].it.filter(d=>!(Array.isArray(d)&&DF_TOP.includes(d[0])));
+      const topHtml='<div class="df-col df-dark df-info"><div class="df-sec">FUSE Information</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px">'+top.map(d=>renderField(d[3]==='w'?[d[0],d[1],d[2]]:d)).join('')+'</div></div>';
       const avail=['a2','oi1','oi2','oi3'].filter(id=>!vis.has(id));
-      dfBody.innerHTML='<div style="display:flex;gap:8px;align-items:center">'+
-        '<select id="dfAddSel" class="idc-in" style="flex:1;min-width:0;padding:6px 8px;font-size:12px"'+(!avail.length?' disabled':'')+'>'+
+      dfBody.innerHTML=dfLists()+'<div class="df-card df-pol"><div class="df-card-h" style="display:flex;align-items:center;gap:10px;padding-top:6px;padding-bottom:6px"><span style="flex:none">Policy Details</span>'+
+        '<div style="margin-left:auto;display:flex;gap:6px;align-items:center;flex:1;max-width:340px;min-width:0;text-transform:none;letter-spacing:normal;font-weight:400">'+
+        '<select id="dfAddSel" class="idc-in" style="flex:1;min-width:0;padding:4px 8px;font-size:11.5px"'+(!avail.length?' disabled':'')+'>'+
           avail.map(id=>'<option value="'+id+'">'+DF_SECS[id]+'</option>').join('')+'</select>'+
-        '<button class="wf-tool" id="dfAdd" type="button" style="margin:0;padding:5px 12px;font-size:11px;flex:none"'+(cols.length>=4||!avail.length?' disabled':'')+'>+ Add Form</button></div>'+
-        '<div class="df-cols" style="grid-template-columns:repeat('+Math.min(4,Math.max(1,cols.length))+',minmax(0,1fr))">'+cols.map(c=>'<div class="df-col"><div class="df-sec">'+(c.id!=='fuse'?'<button data-dfx="'+c.id+'" type="button" aria-label="Remove form" style="float:right;border:0;background:none;color:var(--muted);cursor:pointer;font-size:12px;line-height:1;padding:0">✕</button><span data-ren="'+c.id+'" title="Click to rename" style="cursor:text">'+escg((dfState.secNames&&dfState.secNames[c.id])||c.h)+'</span>':c.h)+'</div>'+c.it.map(renderField).join('')+'</div>').join('')+'</div>'+
-        '<div class="df-footpart"><div class="df-sec">Findings</div>'+foot.map(renderField).join('')+'</div>'};
-    const wireDf=()=>{drawDf();dfSubSync();
+        '<button class="wf-tool" id="dfAdd" type="button" style="margin:0;padding:4px 11px;font-size:11px;flex:none"'+(cols.length>=4||!avail.length?' disabled':'')+'>+ Add Form</button></div></div><div class="df-card-b">'+topHtml+
+        '<div class="df-cols" style="grid-template-columns:repeat('+Math.min(4,Math.max(1,cols.length))+',minmax(0,1fr))">'+cols.map(c=>'<div class="df-col'+(c.id==='fuse'?' df-dark df-fuse':'')+'"><div class="df-sec">'+(c.id!=='fuse'?'<button data-dfx="'+c.id+'" type="button" aria-label="Remove form" style="float:right;border:0;background:none;color:var(--muted);cursor:pointer;font-size:12px;line-height:1;padding:0">✕</button><span data-ren="'+c.id+'" title="Click to rename" style="cursor:text">'+escg((dfState.secNames&&dfState.secNames[c.id])||c.h)+'</span>':c.h)+'</div>'+c.it.map(renderField).join('')+'</div>').join('')+'</div></div></div>'+
+        '<div class="df-card df-find"><div class="df-card-h">Findings</div><div class="df-card-b"><div class="df-footpart">'+foot.map(renderField).join('')+'</div></div></div>'};
+    /* Policy Details -> OI Overlap Calculator: FUSE = Anthem (Main), Anthem 2 = OI 1, OI 1 = OI 2, OI 2 = OI 3, OI 3 = OI 4.
+       Plans not added in the draft are hidden (and excluded from the calculation); titles = Insurance Name; dates copied (blank End = open/CURR) */
+    const OV_MAP=[['fuse','fuse','#ovAnthemEff','#ovAnthemEnd',null],['a2','a2','#ovOtherEff','#ovOtherEnd','#ovOther1Name'],
+      ['oi1','oi','#ovOther2Eff','#ovOther2End','#ovOther2Name'],['oi2','oi2','#ovOther3Eff','#ovOther3End','#ovOther3Name'],['oi3','oi3','#ovOther4Eff','#ovOther4End','#ovOther4Name']];
+    const ovIso=v=>{const m=(v||'').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);return m?m[3]+'-'+m[1]+'-'+m[2]:''};
+    /* Anthem 2 title = Insurance Name (default Anthem) + last 4 alphanumerics of OI Member ID, e.g. XYZ123456789 → "Anthem (6789)" */
+    const ovL4=p=>(dfState[p+'Mid']||'').replace(/[^A-Za-z0-9]/g,'').slice(-4).toUpperCase();
+    const ovTitle=(p,i)=>{const ins=(dfState[p+'Ins']||'').trim();
+      if(p==='a2'){const l4=ovL4('a2');return (ins||'Anthem')+(l4?' ('+l4+')':' 2')}
+      return ins||'Other Insurance '+i};
+    const ovSync=()=>{const vis=new Set(dfState.cols||['fuse']),used=['anthem'];
+      OV_MAP.forEach(([id,p,eS,eE,nS],i)=>{const on=id==='fuse'||vis.has(id),pl=q('#ovP'+i);if(pl)pl.hidden=!on;if(!on)return;
+        const a=q(eS),b=q(eE);if(a)a.value=ovIso(dfState[p+'EffS']);if(b)b.value=ovIso(dfState[p+'EffE']);
+        if(nS){const n=ovTitle(p,i);let u=n,c=2;
+          while(used.includes(u.toLowerCase()))u=n+' ('+(c++)+')';used.push(u.toLowerCase());const ne=q(nS);if(ne)ne.value=u}});
+      ovAuto()};
+    /* ...and back: editing a calculator date/title updates the matching Policy Details form */
+    OV_MAP.forEach(([id,p,eS,eE,nS])=>{
+      [[eS,'EffS'],[eE,'EffE']].forEach(([sel,suf])=>{const el=q(sel);if(!el)return;
+        el.addEventListener('change',()=>{const m=el.value.match(/^(\d{4})-(\d{2})-(\d{2})$/);dfState[p+suf]=m?m[2]+'/'+m[3]+'/'+m[1]:'';dfSave();
+          const d=dfBody.querySelector('[data-df="'+p+suf+'"]');if(d)d.value=dfState[p+suf]})});
+      const ne=nS&&q(nS);
+      if(ne)ne.addEventListener('change',()=>{let v=ne.value.trim();
+        if(p==='a2'){const l4=ovL4('a2');v=v.replace(l4?new RegExp('\\s*\\('+l4+'\\)$','i'):/\s+2$/,'')}
+        dfState[p+'Ins']=v;dfSave();
+        const d=dfBody.querySelector('[data-df="'+p+'Ins"]');if(d)d.value=dfState[p+'Ins'];ovSync()})});
+    /* FUSE Sub/Dep = Subscriber: Subscriber Name always equals Anthem FUSE Member Name (locked); Dependent: editable */
+    const dfSubMirror=()=>{const on=dfState.fuseRole==='Subscriber',sn=dfBody.querySelector('[data-df="fuseSubN"]');
+      if(on&&dfState.fuseSubN!==(dfState.fuseMem||'')){dfState.fuseSubN=dfState.fuseMem||'';dfSave()}
+      if(sn){if(on)sn.value=dfState.fuseSubN;sn.readOnly=on;sn.title=on?'Copied from Anthem FUSE Member Name':'';sn.style.opacity=on?'.75':'';sn.style.cursor=on?'not-allowed':''}};
+    /* FUSE Case ID <-> New LL Record "Case #" <-> Live Call Notes "FUSE Case ID" stay in sync */
+    const tnCaseEl=q('#tnCase'),cgCaseEl=q('#cgCase');
+    const caseSync=(v,from)=>{
+      if(from!=='df'){dfState.fuseCase=v;dfSave();const d=dfBody.querySelector('[data-df="fuseCase"]');if(d)d.value=v}
+      if(from!=='tn'&&tnCaseEl)tnCaseEl.value=v;
+      if(from!=='cg'&&cgCaseEl){cgCaseEl.value=v;cgState.cgCase=v;cgSave()}};
+    if(tnCaseEl)tnCaseEl.addEventListener('input',()=>caseSync(tnCaseEl.value,'tn'));
+    if(cgCaseEl)cgCaseEl.addEventListener('input',()=>caseSync(cgCaseEl.value,'cg'));
+    /* FUSE HSA (Y/N) <-> New LL Record "Anthem HSA Info?": Y = Yes (HSA Y), N = No; LL "Yes + HSA N" also maps to N */
+    const tnAnthemEl=q('#tnAnthem'),tnHsaEl=q('#tnHsa'),tnHsaWrap=q('#tnHsaWrap');
+    const hsaSync=from=>{if(!tnAnthemEl||!tnHsaEl)return;
+      if(from==='df'){const v=dfState.fuseHsa||'';
+        if(v==='Y'){tnAnthemEl.value='y';tnHsaEl.value='Y'}
+        else if(!(v==='N'&&tnAnthemEl.value==='y'&&tnHsaEl.value==='N'))tnAnthemEl.value='n';
+        if(tnHsaWrap)tnHsaWrap.hidden=tnAnthemEl.value!=='y';return}
+      const v=tnAnthemEl.value==='y'?tnHsaEl.value:'N';dfState.fuseHsa=v;dfSave();
+      const d=dfBody.querySelector('[data-df="fuseHsa"]');if(d)d.value=v;dfRuleSync()};
+    if(tnAnthemEl){tnAnthemEl.addEventListener('change',()=>hsaSync('tn'));tnAnthemEl.addEventListener('hsa-resync',()=>hsaSync('df'))}
+    if(tnHsaEl)tnHsaEl.addEventListener('change',()=>hsaSync('tn'));
+    let dfAfterDraw=()=>{};
+    /* OI 1–3: Insurance Name "Anthem…" auto-fills Insurance Code A62825 (cleared again only if it still holds the auto value) */
+    const DF_ANTHEM_CODE='A62825';
+    const dfInsCode=p=>{const anth=/^anthem\b/i.test((dfState[p+'Ins']||'').trim()),cur=(dfState[p+'Code']||'').trim();
+      if(anth&&!cur)dfState[p+'Code']=DF_ANTHEM_CODE;else if(!anth&&cur.toUpperCase()===DF_ANTHEM_CODE)dfState[p+'Code']='';else return false;return true};
+    const wireDf=()=>{['oi','oi2','oi3'].forEach(dfInsCode);drawDf();dfSubSync();dfSubMirror();ovSync();dfAfterDraw();caseSync(dfState.fuseCase||'','df');hsaSync('df');
       const sel=q('#dfAddSel'),add=q('#dfAdd');
       if(add)add.addEventListener('click',()=>{if(sel&&sel.value&&dfState.cols.length<4){dfState.cols.push(sel.value);dfSave();wireDf()}});
       dfBody.querySelectorAll('[data-dfx]').forEach(b=>b.addEventListener('click',()=>{
@@ -3987,22 +4337,70 @@ function renderProcess(){
           if(e.key==='Escape'){inp.value=DF_SECS[id];inp.blur()}});
       }))};
     wireDf();
-    const dfChanged=e=>{const el=e.target.closest('[data-df]');if(!el)return;dfState[el.dataset.df]=el.value;dfSave();
+    /* RxVendor notice — only when FUSE ASO = N; CarelonRx/IngenioRx family needs OI PBM + RxBin */
+    const dfRxMx=q('#dfRxMx'),dfRxMsg=q('#dfRxMsg'),DF_RXV=['carelonrx','ingeniorx','ingenio','carelon'];
+    const dfNotice=(need,title,sub)=>{if(!dfRxMx||!dfRxMsg)return;
+      q('#dfRxTitle').textContent=title;q('#dfRxSub').textContent=sub||'';
+      dfRxMsg.textContent=need?'Please check the Pharmacy Benefit Manager (PBM) of your Other Insurance, also get their RxBin.':'You no longer need to check the Pharmacy Benefit Manager (PBM) and RxBin of your Other Insurance.';
+      dfRxMsg.style.borderLeftColor=need?'var(--warn)':'var(--ok)';dfRxMx.hidden=false;q('#dfRxAck').focus()};
+    /* PBM/RxBin notice (needs RxVendor):
+       ASO = N → check needed when RxVendor is CarelonRx/IngenioRx/Ingenio/Carelon
+       ASO = Y + listed Funding Type + Case ID → check needed only when the case participates in the COB Rx Program (terminated = not) AND RxVendor is in that family */
+    /* returns {need,title,sub} when determinable, {pending:msg} when inputs are missing, or null when RxVendor is empty */
+    /* additional criterion: Findings > Overlap End Date must be within 12 months of today (only applied once a full date is entered) */
+    const dfOvlWithin=()=>{const m=(dfState.ovWinE||'').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(!m)return null;
+      const end=new Date(+m[3],+m[1]-1,+m[2]),cut=new Date();cut.setHours(0,0,0,0);cut.setMonth(cut.getMonth()-12);
+      return{within:end>=cut,txt:'Overlap End '+dfState.ovWinE+(end>=cut?' (within 12 months)':' (beyond 12 months)')}};
+    /* p = 'fuse' (full rules) or 'a2' (Anthem 2: ASO = Y → Funding Type + Case ID COB Rx Program check only) */
+    const dfPbmStatus=(p='fuse')=>{const s=dfPbmBase(p);if(!s||s.pending)return s;const o=dfOvlWithin();
+      return o?{need:s.need&&o.within,title:s.title,sub:s.sub+' · '+o.txt}:s};
+    const DF_CASEK={fuse:'fuseCase2',a2:'a2Case'};
+    const dfPbmBase=p=>{const rxv=(dfState[p+'Rxv']||'').trim(),carelon=DF_RXV.includes(rxv.replace(/\s+/g,'').toLowerCase());
+      if(!rxv)return null;
+      if(dfState[p+'Aso']==='N')return{need:carelon,title:'RxVendor Notice'+(p==='a2'?' (Anthem 2)':''),sub:'RxVendor: '+rxv};
+      const fund=(dfState[p+'Fund']||'').trim().toUpperCase().split(/[\s-]/)[0],cs=(dfState[DF_CASEK[p]]||'').trim().toUpperCase().split(/[^A-Z0-9]/)[0];
+      if(dfState[p+'Aso']!=='Y')return null;
+      if(!DF_LISTS.fuseFund.some(o=>o[0]===fund))return{pending:'Enter an ASO/ASC Funding Type to check PBM & RxBin requirement.'};
+      if(!cs)return{pending:'Enter the Case ID to check PBM & RxBin requirement.'};
+      const m=FT_ASO.find(r=>r[0].toUpperCase()===cs),term=!!m&&/\d/.test(m[3]),part=!!m&&!term;
+      /* a terminated case (has a termination date) is always PBM & RxBin REQUIRED */
+      const fuseTerm=term;
+      return{need:fuseTerm||(part&&carelon),title:'ASO Group Participating — COB Rx Program'+(p==='a2'?' (Anthem 2)':''),
+        sub:(m?'Case '+m[0]+' — '+m[1]+' · Eff '+m[2]+' · Term '+m[3]+(part?' (participating)':fuseTerm?' (terminated — PBM & RxBin required)':' (terminated — not participating)'):'Case '+cs+' is not on the ASO Group Participating list.')+
+          ' · RxVendor: '+rxv+(carelon?'':' (not CarelonRx/IngenioRx)')}};
+    const dfPbmCheck=(p='fuse')=>{const s=dfPbmStatus(p);if(s&&!s.pending)dfNotice(s.need,s.title,s.sub)};
+    /* inline note under FUSE / Anthem 2 RxVendor */
+    const dfPbmNote=(p='fuse')=>{const f=dfBody.querySelector('[data-rh="'+p+'Rxv"]');if(!f)return;const nid=p==='fuse'?'dfPbmNote':'dfPbmNote-'+p;
+      let n=dfBody.querySelector('#'+nid);if(!n){f.insertAdjacentHTML('afterend','<div id="'+nid+'" role="status"></div>');n=dfBody.querySelector('#'+nid)}
+      const s=dfPbmStatus(p);if(!s){n.hidden=true;return}
+      const c=s.pending?'var(--muted)':s.need?'var(--warn)':'var(--ok)';
+      n.hidden=false;n.style.cssText='font-size:11px;line-height:1.45;padding:7px 9px;border-radius:8px;border:1px solid '+c+';border-left:4px solid '+c+';background:var(--surface);color:var(--text)';
+      n.innerHTML=s.pending?escg(s.pending):'<b style="color:'+c+'">'+(s.need?'PBM &amp; RxBin REQUIRED':'PBM &amp; RxBin NOT required')+'</b><div style="color:var(--muted);margin-top:2px">'+escg(s.sub)+'</div>'};
+    dfPbmRef=(p='fuse')=>dfPbmStatus(p);dfAfterDraw=()=>{dfPbmNote('fuse');dfPbmNote('a2');dfRuleSync()};dfAfterDraw();
+    if(dfRxMx)q('#dfRxAck').addEventListener('click',()=>{dfRxMx.hidden=true});
+    const dfChanged=e=>{const el=e.target.closest('[data-df]');if(!el)return;
+      if(el.dataset.dt&&e.type==='input'&&!/^delete/.test(e.inputType||''))el.value=dfDate(el.value);
+      dfState[el.dataset.df]=el.value;dfSave();
+      if(['fuseRxv','fuseAso','fuseFund','fuseCase2','ovWinE'].includes(el.dataset.df)){dfPbmNote('fuse');if(e.type==='change')dfPbmCheck('fuse')}
+      if(['a2Rxv','a2Aso','a2Fund','a2Case','ovWinE'].includes(el.dataset.df)){dfPbmNote('a2');if(e.type==='change'&&el.dataset.df!=='ovWinE')dfPbmCheck('a2')}
+      if(el.dataset.df==='fuseCase')caseSync(el.value,'df');
+      if(el.dataset.df==='fuseHsa')hsaSync('df');
+      if(el.dataset.df==='fuseRole'||el.dataset.df==='fuseMem')dfSubMirror();
+      {const m=el.dataset.df.match(/^(oi|oi2|oi3)Ins$/);if(m&&dfInsCode(m[1])){dfSave();const c=dfBody.querySelector('[data-df="'+m[1]+'Code"]');if(c)c.value=dfState[m[1]+'Code']}}
+      if(/(EffS|EffE|Ins)$/.test(el.dataset.df)||el.dataset.df==='a2Mid')ovSync();
       const sw=dfBody.querySelector('[data-subfor="'+el.dataset.df+'"]');
-      if(sw)sw.style.display=el.value==='Subscriber'?'flex':'none';
+      if(sw)sw.style.display=el.value===sw.dataset.subon?'flex':'none';
       const ew=dfBody.querySelector('[data-empfor="'+el.dataset.df+'"]');
       if(ew)ew.style.display=el.value==='Y'?'flex':'none';
       dfRuleSync()};
     dfBody.addEventListener('input',dfChanged);
     dfBody.addEventListener('change',dfChanged);
     dfSubSync();
-    q('#dfHide').addEventListener('click',()=>{dfPanel.hidden=true;dfTab.hidden=false});
-    if(dfTab)dfTab.addEventListener('click',()=>{dfPanel.hidden=false;dfTab.hidden=true});
     q('#dfClear').addEventListener('click',()=>{dfState=Object.assign({},DF_DEF);dfSave();wireDf()});
     const dfHistMx=q('#dfHistMx'),dfHistEl=q('#dfHist');
     const drawDfHist=()=>{if(!dfHistEl)return;const h=dfHistLoad();
       dfHistEl.innerHTML=h.length?h.map((x,i)=>{const f=x.f||{};
-        return'<div style="display:flex;align-items:center;gap:8px;margin-top:6px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--surface-2)"><div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:700">'+escg(f.fuseCase||'(no case id)')+'</div><div style="font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+escg([f.fuseIns,f.fuseMem,f.ruling].filter(Boolean).join(' · ')||'—')+'</div></div><span style="font-size:10px;color:var(--muted);flex:none">'+new Date(x.d).toLocaleDateString()+'</span><button class="wf-tool" data-dfhr="'+i+'" style="margin:0;padding:3px 9px;font-size:10px;flex:none">Restore</button><button data-dfhd="'+i+'" aria-label="Delete draft" style="flex:none;border:0;background:none;color:var(--muted);cursor:pointer;font-size:12px;line-height:1">✕</button></div>'}).join('')
+        return'<div style="display:flex;align-items:center;gap:8px;margin-top:6px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--surface-2)"><div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:700">'+escg(f.fuseCase||'(no case id)')+'</div><div style="font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+escg([f.fuseMem,f.ruling].filter(Boolean).join(' · ')||'—')+'</div></div><span style="font-size:10px;color:var(--muted);flex:none">'+new Date(x.d).toLocaleDateString()+'</span><button class="wf-tool" data-dfhr="'+i+'" style="margin:0;padding:3px 9px;font-size:10px;flex:none">Restore</button><button data-dfhd="'+i+'" aria-label="Delete draft" style="flex:none;border:0;background:none;color:var(--muted);cursor:pointer;font-size:12px;line-height:1">✕</button></div>'}).join('')
         :'<p class="card-sub" style="margin-top:8px">No saved drafts yet.</p>'};
     if(dfHistMx){
       q('#dfHistBtn').addEventListener('click',()=>{drawDfHist();dfHistMx.hidden=false});
@@ -4011,16 +4409,18 @@ function renderProcess(){
       dfHistEl.addEventListener('click',e=>{
         const rs=e.target.closest('[data-dfhr]');
         if(rs){const h=dfHistLoad(),x=h[+rs.dataset.dfhr];
-          if(x){dfState=Object.assign({},DF_DEF,x.f||{});dfSave();wireDf();dfHistMx.hidden=true}
+          if(x){dfState=dfMigrate(Object.assign({},DF_DEF,x.f||{}));dfSave();wireDf();dfHistMx.hidden=true}
           return}
         const dl=e.target.closest('[data-dfhd]');
         if(dl){const h=dfHistLoad();h.splice(+dl.dataset.dfhd,1);localStorage.setItem(DFHK,JSON.stringify(h));drawDfHist()}})}
     q('#dfCopy').addEventListener('click',()=>{
       const vis=new Set(dfState.cols||['fuse']);const out=[];const sl=[];let secTitle=null,tgt=out;
-      const emit=d=>{if(d.sub){if(dfState[d.sub]==='Subscriber')d.fs.forEach(f=>{const v=dfState[f[0]];if(v)tgt.push(f[1]+': '+v)});return}
+      const emit=d=>{if(d.sub){if(dfState[d.sub]===(d.on||'Subscriber'))d.fs.forEach(f=>{const v=dfState[f[0]];if(v)tgt.push(f[1]+': '+v)});return}
         if(d.emp){if(dfState[d.emp]==='Y')d.fs.forEach(f=>{const v=dfState[f[0]]||'N';if(v&&!dfHidden(f[0]))tgt.push(f[1]+': '+v)});return}
         if(dfHidden(d[0]))return;
-        const v=dfState[d[0]];if(v)tgt.push(d[1]+': '+v)};
+        let v=dfState[d[0]];
+        if(!v&&/EffE$/.test(d[0])&&dfState[d[0].slice(0,-1)+'S'])v='CURR';
+        if(v)tgt.push(d[1]+': '+v)};
       const flush=()=>{if(secTitle&&sl.length){if(out.length)out.push('');out.push(secTitle,...sl)}sl.length=0;secTitle=null};
       DFDEFS.forEach(d=>{
         if(d.h){flush();tgt=sl;if(vis.has(d.id))secTitle=(dfState.secNames&&dfState.secNames[d.id])||d.h}
@@ -4480,6 +4880,20 @@ $('#menuBtn').addEventListener('click',()=>{
 });
 $('#backdrop').addEventListener('click',closeSidebar);
 $('#themeBtn').addEventListener('click',toggleTheme);
+/* Start Case — go to eCOB Process, then open CAQH + Pega FUSE + COB Guide and Reminders in new tabs */
+const START_CASE_URLS=['https://cob.caqh.org/?iss=https%3A%2F%2Flogin.caqh.org',
+  'https://efuse.careloninsights.com/prweb/PRAuth/app/COB/h6NfDhIf5S9jg4ADic-Vkef_WV_KyHcx*/!STANDARD',
+  'https://mysite.wellpoint.com/:x:/r/personal/ah50990_ad_wellpoint_com/Documents/JANINE%27S%20FILES/QA%20Files/QA%20REMINDERS/COB%20GUIDE%20AND%20REMINDERS.xlsx?d=waf85428583b547f2a23d942db2d3906a&csf=1&web=1&e=O7S9Gp'];
+/* open each URL in a new tab; warn if the pop-up blocker stopped any */
+const openTabs=(urls,label)=>{const blocked=urls.filter(u=>{const w=window.open(u,'_blank');if(w){try{w.opener=null}catch(e){}}return !w}).length;
+  if(blocked)toast(blocked+' tab'+(blocked>1?'s were':' was')+' blocked — allow pop-ups for this page (icon in the address bar), then click '+label+' again.')};
+$('#startCaseBtn').addEventListener('click',()=>{go('process');openTabs(START_CASE_URLS,'Start Case')});
+/* Start/End Shift — Workday, shift form, Outlook Calendar, Outlook Mail */
+const SHIFT_URLS=['https://www.myworkday.com/elevancehealth/d/inst/13102!CK5mGhIKBggDEMenAhIICgYI1A0Q-ysavwEKBggDEIGsAhK0ARI6CNtoGgoKBggDEKexARIAGhEKBggDEP6rAhIHCgUI4xkQLxoKCgYIAxD-qwISABoKCgYIAxCArAISABI6CNtoGgoKBggDEKexARIAGhEKBggDEP6rAhIHCgUI4xkQEhoKCgYIAxD-qwISABoKCgYIAxCArAISABI6CNtoEgkKBQgEENB2EgAaEgoGCAMQ-qsCEggKBgjjGRCRAhoKCgYIAxD-qwISABoKCgYIAxCArAISAA~~*ilKSOVjvrKY~/cacheable-task/2997$2151.htmld',
+  'https://forms.cloud.microsoft/pages/responsepage.aspx?id=8giMvgesLESaRuvu61vU15O5Jbbv39RBmhAWrsCCTQBUQ0ExNDcyTk05T082OUpFUTdSS1BMMjU0WiQlQCN0PWcu&route=shorturl',
+  'https://outlook.cloud.microsoft/calendar/view/month',
+  'https://outlook.cloud.microsoft/mail/'];
+$('#shiftBtn').addEventListener('click',()=>openTabs(SHIFT_URLS,'Start/End Shift'));
 $('#bellBtn').addEventListener('click',()=>{renderNotifs();$('#notifDrop').classList.toggle('open')});
 $('#searchBtn').addEventListener('click',openPalette);
 $('#importFile').addEventListener('change',e=>{
