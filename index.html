@@ -502,7 +502,7 @@ input[type="color"]{padding:3px;height:38px}
     <header class="topbar">
       <button class="icon-btn" id="menuBtn" aria-label="Menu"><span data-ic="menu"></span></button>
       <h1 id="viewTitle">Dashboard</h1>
-      <button class="btn btn-primary" id="startCaseBtn" type="button" title="Go to eCOB Process and open CAQH, Pega FUSE and COB Guide and Reminders">Start Case</button>
+      <button class="btn btn-primary" id="startCaseBtn" type="button" title="Go to eCOB Process and open CAQH, Pega FUSE and COB Guide and Reminders, and request login automation">Start Case</button>
       <button class="btn" id="shiftBtn" type="button" style="background:#722f37;border-color:#722f37;color:#fff" title="Open Workday, the shift form, Outlook Calendar and Outlook Mail">Start/End Shift</button>
       <button class="search-btn" id="searchBtn"><span data-ic="search"></span><span>Search tasks, tools, records…</span><kbd>Ctrl K</kbd></button>
       <button class="icon-btn" id="bellBtn" aria-label="Notifications"><span data-ic="bell"></span><span class="dot" id="bellDot" hidden></span></button>
@@ -4887,7 +4887,9 @@ const START_CASE_URLS=['https://cob.caqh.org/?iss=https%3A%2F%2Flogin.caqh.org',
 /* open each URL in a new tab; warn if the pop-up blocker stopped any */
 const openTabs=(urls,label)=>{const blocked=urls.filter(u=>{const w=window.open(u,'_blank');if(w){try{w.opener=null}catch(e){}}return !w}).length;
   if(blocked)toast(blocked+' tab'+(blocked>1?'s were':' was')+' blocked — allow pop-ups for this page (icon in the address bar), then click '+label+' again.')};
-$('#startCaseBtn').addEventListener('click',()=>{go('process');openTabs(START_CASE_URLS,'Start Case')});
+$('#startCaseBtn').addEventListener('click',async()=>{go('process');openTabs(START_CASE_URLS,'Start Case');
+  try{const r=await fetch('/api/login',{method:'POST'});alert(r.ok?'Login automation requested!':'Unable to start login automation.')}
+  catch(e){alert('Unable to start login automation.')}});
 /* Start/End Shift — Workday, shift form, Outlook Calendar, Outlook Mail */
 const SHIFT_URLS=['https://www.myworkday.com/elevancehealth/d/inst/13102!CK5mGhIKBggDEMenAhIICgYI1A0Q-ysavwEKBggDEIGsAhK0ARI6CNtoGgoKBggDEKexARIAGhEKBggDEP6rAhIHCgUI4xkQLxoKCgYIAxD-qwISABoKCgYIAxCArAISABI6CNtoGgoKBggDEKexARIAGhEKBggDEP6rAhIHCgUI4xkQEhoKCgYIAxD-qwISABoKCgYIAxCArAISABI6CNtoEgkKBQgEENB2EgAaEgoGCAMQ-qsCEggKBgjjGRCRAhoKCgYIAxD-qwISABoKCgYIAxCArAISAA~~*ilKSOVjvrKY~/cacheable-task/2997$2151.htmld',
   'https://forms.cloud.microsoft/pages/responsepage.aspx?id=8giMvgesLESaRuvu61vU15O5Jbbv39RBmhAWrsCCTQBUQ0ExNDcyTk05T082OUpFUTdSS1BMMjU0WiQlQCN0PWcu&route=shorturl',
