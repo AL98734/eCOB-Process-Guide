@@ -1246,7 +1246,33 @@ details[open] .scen-toggle{background:var(--purple);color:#fff;border-color:var(
             <li>Horizon BCBS – HZN is not considered a Prefix.</li>
           </ul>
         </li>
-        <li>If there is a <b>DMM</b> (mirrored policy), you will see <b>**</b> and it indicates that the other Group is for Star Policy.</li>
+        <li><b>DIS vs DMM</b>
+          <ul style="margin:4px 0;padding-left:18px;list-style:circle">
+            <li><b>DIS</b> (Duplicate in Service) is when we have Different Policy (Anthem vs Anthem OI) and Different Group Number but same Anthem Policy.</li>
+            <li><b>DMM</b> (Dual Membership Members) only applies if Same Policy ID (both Anthem FUSE vs Anthem OI) but Different Group Number.</li>
+            <li>Three (3) Ways to Check if <b>DMM</b>
+              <ul style="margin:4px 0;padding-left:18px;list-style:square">
+                <li>From Sub/Dep &gt;&gt; Selection Code: &gt;&gt; <b>F4</b>
+                  <ul style="margin:4px 0;padding-left:18px;list-style:disc">
+                    <li>It will go back to Sub/Dep Screen and will show <b>**</b> result.</li>
+                  </ul>
+                </li>
+                <li>Customer Access Inquiry
+                  <ul style="margin:4px 0;padding-left:18px;list-style:disc">
+                    <li>"<b>ZZ</b>" Screen in Examadj</li>
+                    <li>"<b>GG</b>" Screen in Starcl</li>
+                  </ul>
+                </li>
+                <li>Business Distribution System (BDS)
+                  <ul style="margin:4px 0;padding-left:18px;list-style:disc">
+                    <li>You should see both Anthem WGS and Star Group when you enter the member ID. Ensure that Product Class = <b>Medical</b> only.</li>
+                    <li>Flexible Accounts will also show under Medical in BDS, so make sure to countercheck Benefit Summary in WGS / Star.</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
       </ul>
     </div>
   </section>
@@ -1333,6 +1359,7 @@ details[open] .scen-toggle{background:var(--purple);color:#fff;border-color:var(
       <div class="idc-f" id="tnRxAsk"><label>Is RxBIN and PBM on CAQH?</label><select class="idc-in" id="tnRxFile"><option value="n">No</option><option value="y">Yes</option></select></div>
       <div class="idc-f" id="tnCallAsk"><label>Phone call made?</label><select class="idc-in" id="tnCall"><option value="n">No</option><option value="y">Yes</option></select></div>
       <div class="idc-f" id="tnPortAsk"><label>PBM and RxBIN on Another Portal?</label><select class="idc-in" id="tnPort"><option value="n">No</option><option value="y">Yes</option></select></div>
+      <div class="idc-f"><label>Intake #</label><input class="idc-in" id="tnIntake" placeholder="234568"></div>
       <div class="idc-f"><label>Domain ID</label><input class="idc-in" id="tnDom" placeholder="AL98734"></div>
       <div class="idc-f"><label>Case Date</label><input class="idc-in" id="tnDate" placeholder="MMDDYYYY" maxlength="8"></div>
     </div>
@@ -1383,11 +1410,30 @@ details[open] .scen-toggle{background:var(--purple);color:#fff;border-color:var(
             <li>Fixed to <span class="code">MED</span> (Medical)</li>
           </ul>
         </li>
-        <li><b>COB Type</b>
+        <li><b>COB Type Code</b>
           <ul style="margin:4px 0;padding-left:18px;list-style:circle">
-            <li>If COB Type "C" – Policy ID Field should have Prefix.</li>
-            <li>If COB Type "D" – Do not use Prefix for 2 Anthem Plans.</li>
-            <li>If COB Type "C" – We Use Prefix for 2 Anthem Plans (1 Regular + 1 JAA)</li>
+            <li>If COB Type "<b>C</b>"
+              <ul style="margin:4px 0;padding-left:18px;list-style:square">
+                <li>Policy ID Field should have Prefix.</li>
+                <li>We Use Prefix for 2 Anthem Plans (1 Regular + 1 JAA)</li>
+              </ul>
+            </li>
+            <li>If COB Type "<b>D</b>"
+              <ul style="margin:4px 0;padding-left:18px;list-style:square">
+                <li>Do not use Prefix for 2 Anthem Plans.</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li><b>RC Code Types</b>
+          <ul style="margin:4px 0;padding-left:18px;list-style:circle">
+            <li><b>P</b>, when Anthem is Primary</li>
+            <li><b>S</b>, when Anthem is Secondary</li>
+            <li><b>M</b>, when Anthem is both Primary and Secondary Carrier
+              <ul style="margin:4px 0;padding-left:18px;list-style:square">
+                <li>This is applicable to DMM Scenarios where there's only 1 policy for Anthem FUSE and Anthem OI but different Group Number (1 Policy ID; 2 Group Numbers)</li>
+              </ul>
+            </li>
           </ul>
         </li>
       </ul>
@@ -1410,7 +1456,7 @@ details[open] .scen-toggle{background:var(--purple);color:#fff;border-color:var(
         <tr><td class="code-cell">3</td><td style="font-weight:600">Overage dependents (OAD)</td><td style="font-size:12px;line-height:1.5">Natural parents together → birthday rule. Divorced → court order if in effect (joint responsibility or none/expired → birthday). Natural + step-parent → court order else <b>longer/shorter</b>. An active plan always beats retiree/COBRA.<br><span style="display:block;margin-top:7px;color:var(--muted);font-style:italic"><b style="font-style:normal">Example:</b> A 22-year-old OAD is covered on Mom's plan (eff. 2010) and step-dad's plan (eff. 2019); divorced, no court order — Mom's plan is primary by longer/shorter.</span><span style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button type="button" id="oadMxBtn" style="display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--brand);padding:4px 10px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2);cursor:pointer;font-family:inherit"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>OAD Primacy Rules</button><button type="button" id="ltMxBtn" style="display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--brand);padding:4px 10px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2);cursor:pointer;font-family:inherit"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>OAD Letters — FUSE</button></span></td></tr>
         <tr><td class="code-cell">4</td><td style="font-weight:600">Active / Inactive</td><td style="font-size:12px;line-height:1.5">The plan covering the member as an <b>active</b> employee pays before coverage as a laid-off or retired employee.<br><span style="display:block;margin-top:7px;color:var(--muted);font-style:italic"><b style="font-style:normal">Example:</b> Maria is covered as an active employee on her current employer's plan and as a retiree on her former employer's plan — the active-employer plan is primary.</span></td></tr>
         <tr><td class="code-cell">5</td><td style="font-weight:600">COBRA rule</td><td style="font-size:12px;line-height:1.5">COBRA or state-law conversion coverage is <b>secondary</b> to any plan covering the person as an employee/subscriber.<br><span style="display:block;margin-top:7px;color:var(--muted);font-style:italic"><b style="font-style:normal">Example:</b> David kept his old employer's coverage through COBRA and also enrolled in his new employer's plan — the new employer plan pays primary, COBRA secondary.</span></td></tr>
-        <tr><td class="code-cell">6</td><td style="font-weight:600">Longer / Shorter</td><td style="font-size:12px;line-height:1.5">The plan effective <b>longer</b> is primary — applies to a subscriber on 2+ plans, a child dependent on a parent's plan plus a spouse's plan, and OADs on natural/step-parent or step/step policies.<br><span style="display:block;margin-top:7px;color:var(--muted);font-style:italic"><b style="font-style:normal">Example:</b> Priya is the subscriber on Plan A (eff. 01/01/2020) and Plan B (eff. 03/15/2023) — Plan A is primary because it has been in effect longer.</span></td></tr>
+        <tr><td class="code-cell">6</td><td style="font-weight:600">Longer / Shorter</td><td style="font-size:12px;line-height:1.5">The plan effective <b>longer</b> is primary — applies to a subscriber on 2+ plans, a child dependent on a parent's plan plus a spouse's plan, and OADs on natural/step-parent or step/step policies.<span style="display:block;margin-top:7px"><span style="color:var(--purple);font-weight:800">●</span> When you use the longer/shorter rule and the effective dates are the same, use the employee's <b>hire date</b>. When the hire dates are the same, benefits processing is <b>split between the two plans</b>.</span><span style="display:block;margin-top:7px;color:var(--muted);font-style:italic"><b style="font-style:normal">Example:</b> Priya is the subscriber on Plan A (eff. 01/01/2020) and Plan B (eff. 03/15/2023) — Plan A is primary because it has been in effect longer.</span><a href="https://eshare.elevancehealth.com/home/tools/FileDetail.cfm?objectid=20992ecc-5fa2-46c2-a7b7-18bb85e15f0d&returnLabel=Knowledge%20Library%20Search&returnUrl=%2Fhome%2Ftools%2Fsearch.cfm%3FqCollection%3Desharehome%26q%3D50%252F50%2Bsplit%26advancedSearch%3Dfalse%26sort%3Drelevance%26pagesize%3D15%26qTitle%3DNO%26qType%3Dall" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:11px;font-weight:600;color:var(--brand);text-decoration:none;padding:4px 10px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2)"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>50/50 Split Plan Process</a></td></tr>
         <tr><td class="code-cell">7</td><td style="font-weight:600">Individual plan rule</td><td style="font-size:12px;line-height:1.5">State law controls — see the State COB Guidelines — Individual Plans card below.<br><span style="display:block;margin-top:7px;color:var(--muted);font-style:italic"><b style="font-style:normal">Example:</b> A member holds an individual plan in VA and a group plan — by VA state law the individual plan pays secondary. In CA, group + individual COB is prohibited, so both plans pay primary.</span><span style="display:block;margin-top:7px"><span style="color:var(--purple);font-weight:800">●</span> If <b>both plans are individual plans</b>, we will use the <b>NAIC Rule</b>.</span><a href="https://eshare.elevancehealth.com/home/sites/operations/Pages/COB/FileDetail.cfm?objectid=289fd618-0f05-4fa2-ba2c-e60a41461335&returnLabel=COB%20-%20Coordination%20of%20Benefits%20Search&returnUrl=%2Fhome%2Fsites%2Foperations%2FPages%2FCOB%2Fsearch.cfm%3FqCollection%3Dcobcoordinationofbenefits%26q%3DIndividual%26advancedSearch%3Dfalse%26sort%3Drelevance%26pagesize%3D15%26qTitle%3DNO%26qType%3Dall" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:11px;font-weight:600;color:var(--brand);text-decoration:none;padding:4px 10px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2)"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>Individual Plans Guide</a></td></tr>
       </tbody></table>
     </div></div>
@@ -1760,7 +1806,16 @@ details[open] .scen-toggle{background:var(--purple);color:#fff;border-color:var(
             <li><b>Yes</b> — if the Funding Type is FI/FI-NR and ASO Rx COB Program that qualifies within 12 months from the Overlap End Date.</li>
             <li><b>Carved Out</b> — if:
               <ul style="margin-left:16px;list-style:circle;margin-top:4px">
-                <li>DMM Overlap (two Anthem policies mirrored)</li>
+                <li>DMM Overlap (only)
+                  <ul style="margin-left:16px;list-style:square;margin-top:4px">
+                    <li><b>How to Differentiate DMM vs DIS?</b>
+                      <ul style="margin-left:16px;list-style:disc;margin-top:4px">
+                        <li><b>DMM</b> only applies if Same Policy ID (both Anthem FUSE vs Anthem OI) but Different Group Number.</li>
+                        <li><b>DIS</b> (Duplicate in Service) is when we have Different Policy (Anthem vs Anthem OI) and Different Group Number but same Anthem Policy.</li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
                 <li>Anthem Funding Type is FI/FI-NR or ASO Rx COB Program that qualifies within 12 months from the Overlap End Date, but the PBM is not CarelonRx or IngenioRx</li>
                 <li>MP (Fully Insured) Funding Type that qualifies within 12 months from the Overlap End Date</li>
               </ul></li>
@@ -3580,7 +3635,7 @@ function renderProcess(){
       eff:tnG('tnEff'),end:tnG('tnEnd'),pri:tnG('tnPri'),rxFile:tnRxFile.value,call:tnCall.value,
       rep:tnG('tnRep'),ref:tnG('tnRef'),rxHas:tnRxHas.value,rxCall:tnG('tnRxCall'),pharmCall:tnG('tnPharmCall'),
       port:tnPort.value,portRx:tnG('tnPortRx'),portPharm:tnG('tnPortPharm'),portUsed:tnG('tnPortUsed'),
-      pharm:tnG('tnPharm'),rx:tnG('tnRx'),dom:tnG('tnDom'),date:tnG('tnDate')});
+      pharm:tnG('tnPharm'),rx:tnG('tnRx'),intake:tnG('tnIntake'),dom:tnG('tnDom'),date:tnG('tnDate')});
     /* linked fields across the CAQH / Phone call / Another Portal paths: pharmacy name and RxBin share one value */
     const TN_LINKS=[['tnPharm','tnPharmCall','tnPortPharm'],['tnRx','tnRxCall','tnPortRx']];
     TN_LINKS.forEach(g=>g.forEach(id=>{const el=q('#'+id);
@@ -3592,7 +3647,7 @@ function renderProcess(){
       set('tnCase',f.case);set('tnSub',f.sub);set('tnDob',f.dob);set('tnEff',f.eff);set('tnEnd',f.end||'CURR');set('tnPri',f.pri);
       set('tnRep',f.rep);set('tnRef',f.ref);set('tnPharm',f.pharm);set('tnRx',f.rx);set('tnRxCall',f.rxCall);set('tnPharmCall',f.pharmCall);
       set('tnPortRx',f.portRx);set('tnPortPharm',f.portPharm);set('tnPortUsed',f.portUsed);tnLinkFill();
-      set('tnDom',f.dom);tnDomFill();set('tnDate',f.date);
+      set('tnIntake',f.intake);set('tnDom',f.dom);tnDomFill();set('tnDate',f.date);
       tnAnthem.value=f.anthem||'n';q('#tnHsa').value=f.hsa||'Y';tnRxFile.value=f.rxFile||'n';tnCall.value=f.call||'n';tnRxHas.value=f.rxHas||'n';tnPort.value=f.port||'n';
       q('#tnHsaWrap').hidden=tnAnthem.value!=='y';tnAnthem.dispatchEvent(new Event('change'));
       tnVis();
@@ -3609,6 +3664,7 @@ function renderProcess(){
       for(let i=i0;i<segs.length;i++){const s=segs[i];let m;
         if(i===segs.length-1&&i>0)f.date=s;
         else if(i===segs.length-2&&i>0)f.dom=s;
+        else if(m=s.match(/^INTAKE (.+)$/))f.intake=m[1];
         else if(m=s.match(/^HSA ([YN])$/)){f.anthem='y';f.hsa=m[1]}
         else if(m=s.match(/^SUB (.+)$/))f.sub=m[1];
         else if(m=s.match(/^DOB (.+)$/))f.dob=m[1];
@@ -3679,6 +3735,7 @@ function renderProcess(){
       else if(tnPort.value==='y'){
         seg.push(['PBM'+(tnG('tnPortPharm')?' '+tnG('tnPortPharm'):''),tnG('tnPortRx')?'RXBIN: '+tnG('tnPortRx'):''].filter(Boolean).join(' '));
       }
+      if(tnG('tnIntake'))seg.push('INTAKE '+tnG('tnIntake'));
       if(tnG('tnDom'))seg.push(tnG('tnDom'));
       if(tnG('tnDate'))seg.push(tnG('tnDate'));
       tnDomRemember();
@@ -3695,7 +3752,7 @@ function renderProcess(){
       else if(document.execCommand){document.execCommand('copy')}});
     q('#tnReset').addEventListener('click',()=>{
       root.querySelectorAll('.tn-src').forEach((i,x)=>{i.value=x===0?'CAQH':''});
-      ['tnCase','tnSub','tnDob','tnEff','tnPri','tnRep','tnRef','tnPharm','tnRx','tnRxCall','tnPharmCall','tnPortRx','tnPortPharm','tnPortUsed','tnDom','tnDate'].forEach(id=>{q('#'+id).value=''});
+      ['tnCase','tnSub','tnDob','tnEff','tnPri','tnRep','tnRef','tnPharm','tnRx','tnRxCall','tnPharmCall','tnPortRx','tnPortPharm','tnPortUsed','tnIntake','tnDom','tnDate'].forEach(id=>{q('#'+id).value=''});
       q('#tnEnd').value='CURR';tnDomFill();q('#tnCase').dispatchEvent(new Event('input'));
       tnAnthem.value='n';tnRxFile.value='n';tnCall.value='n';tnRxHas.value='n';tnPort.value='n';q('#tnHsa').value='Y';
       q('#tnHsaWrap').hidden=true;q('#tnCallRxWrap').hidden=true;q('#tnCallPharmWrap').hidden=true;tnVis();
